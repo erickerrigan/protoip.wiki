@@ -9,6 +9,16 @@ _**(This is just an example, a detailed wiki will be uploaded soon !)**_
 * [Mentor Graphics Modelsim](http://www.mentor.com/products/fpga/model) any version supported by Vivado Design Suite. It is required only if a test based on RTL-simulation based on Modelsim is done.
 
 
+### Supported FPGA Hardware:
+
+ICL SDK4FPGA supports all Xilinx 7 Series and Zynq®-7000 FPGA devices. It supports also older architectures. Please refer to [Xilinx](http://www.xilinx.com/products/design-tools/vivado/integration/esl-design/) website for a complete list. If the design purpose is to prototype the algorithm on an Evaluation Board, only the one here below are supported now (we are committed to expand this set):
+
+* [ZedBoard](http://www.zedboard.org/product/zedboard) Zynq™-7000 Development Board  with Zynq XC7Z020   
+* [MicroZed](http://www.zedboard.org/product/microzed) System-On-Module with Zynq XC7Z020   
+* Xilinx Zynq-7000 All Programmable SoC [ZC706](http://www.xilinx.com/products/boards-and-kits/EK-Z7-ZC706-G.htm) Evaluation Kit with Zynq XC7Z045   
+* Xilinx Zynq-7000 All Programmable SoC [ZC702](http://www.xilinx.com/products/boards-and-kits/EK-Z7-ZC702-G.htm) Evaluation Kit with Zynq XC7Z020 
+
+
 ### How to build a prototype: 
 - open command prompt (cmd) 
 - create and move to a temporary working directory (C:\test)  
