@@ -1,7 +1,15 @@
 # Welcome to the protoip wiki
 _**(This is just an example, a detailed wiki will be uploaded soon !)**_
 
-### how to build a prototype: 
+
+### Software requirements: 
+
+* [Vivado Design Suite](http://www.xilinx.com/products/design-tools/vivado/index.htm) 2014.3 with Vivado High-Level Synthesis (a free 30-day Evaluation is available from [Xilinx](http://www.xilinx.com/support/download.html) website)  
+* [MathWorks Matlab](http://www.mathworks.co.uk/products/matlab/) 2014a under Window and Linux. It has not been tested with previous releases, but there are good chances that it will work. 
+* [Mentor Graphics Modelsim](http://www.mentor.com/products/fpga/model) any version supported by Vivado Design Suite. It is required only if a test based on RTL-simulation based on Modelsim is done.
+
+
+### How to build a prototype: 
 - open command prompt (cmd) 
 - create and move to a temporary working directory (C:\test)  
 - `vivado -mode tcl` 
