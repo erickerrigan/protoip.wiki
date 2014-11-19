@@ -1,1 +1,24 @@
-Welcome to the protoip wiki!
+# Welcome to the protoip wiki
+_**(This is just an example !)**_
+
+### how to build a prototype: 
+- open command prompt (cmd) 
+- create a temporary working directory (C:\test) 
+- cd C:test 
+- vivado -mode tcl 
+- tclapp::install icl::protoip 
+- tclapp::icl::protoip::make_template -project_name my_project0 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6 
+- edit ip_design/src/foo_user.cpp and foo_user.m file according to your algorithm or skip this step to build the example design 
+- tclapp::icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c (NOTE: not mandatory command) 
+- tclapp::icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test xsim (NOTE: not mandatory command) 
+- tclapp::icl::protoip::ip_design_test_debug -project_name my_project0 (NOTE: not mandatory command) 
+- tclapp::icl::protoip::ip_design_build -project_name my_project0 
+- tclapp::icl::protoip::ip_design_build_debug -project_name my_project0 (NOTE: not mandatory command) 
+- tclapp::icl::protoip::ip_prototype_build -project_name my_project0 
+- tclapp::icl::protoip::ip_prototype_build_debug -project_name my_project0  (NOTE: not mandatory command) 
+- tclapp::icl::protoip::ip_prototype_load -project_name my_project0 
+- tclapp::icl::protoip::ip_prototype_load_debug -project_name my_project0  (NOTE: not mandatory command) 
+- tclapp::icl::protoip::ip_prototype_test -project_name my_project0 -num_test 10 
+- tclapp::icl::protoip::ip_design_delete -project_name my_project0  (NOTE: not mandatory command)
+- tclapp::icl::protoip::ip_design_duplicate -from my_project0 -to my_project1  (NOTE: not mandatory command)
+
