@@ -1,5 +1,5 @@
 # Welcome to the protoip wiki
-_**(This is just an example !)**_
+_**(This is just an example, a detailed wiki will be uploaded soon !)**_
 
 ### how to build a prototype: 
 - open command prompt (cmd) 
