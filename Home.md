@@ -6,6 +6,7 @@ _**(This is just an example !)**_
 - create and move to a temporary working directory (C:\test)  
 - `vivado -mode tcl` 
 - `tclapp::install icl::protoip`
+
 (NOTE: only if the icl::protoip app has not been aready installed)
 - `tclapp::icl::protoip::make_template -project_name my_project0 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
 - edit `ip_design/src/foo_user.cpp` and `ip_design/src/foo_user.m` file according to your algorithm or skip this step to build the example design 
