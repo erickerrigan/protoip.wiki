@@ -5,9 +5,10 @@ _**(This is just an example !)**_
 - open command prompt (cmd) 
 - create and move to a temporary working directory (C:\test)  
 - `vivado -mode tcl` 
-- `tclapp::install icl::protoip` (only if the icl::protoip app has not been aready installed)
+- `tclapp::install icl::protoip`
+(NOTE: only if the icl::protoip app has not been aready installed)
 - `tclapp::icl::protoip::make_template -project_name my_project0 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
-- edit ip_design/src/foo_user.cpp and foo_user.m file according to your algorithm or skip this step to build the example design 
+- edit `ip_design/src/foo_user.cpp` and `ip_design/src/foo_user.m` file according to your algorithm or skip this step to build the example design 
 - `tclapp::icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c` (NOTE: not mandatory command) 
 - `tclapp::icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test xsim` (NOTE: not mandatory command) 
 - `tclapp::icl::protoip::ip_design_test_debug -project_name my_project0` (NOTE: not mandatory command) 
