@@ -19,20 +19,48 @@ ICL SDK4FPGA supports all Xilinx 7 Series and Zynq®-7000 FPGA devices. It suppo
 * Xilinx Zynq-7000 All Programmable SoC [ZC702](http://www.xilinx.com/products/boards-and-kits/EK-Z7-ZC702-G.htm) Evaluation Kit with Zynq XC7Z020 
 
 
-### How to build quickly my first prototype: 
+### How to build quickly my first prototype (template project): 
 1.  open command prompt or terminal window 
 2.  create and move to the working directory (i.e. C:\test)  
 3.  `vivado -mode tcl` 
 4.  `tclapp::install icl::protoip` (NOTE: only if the icl::protoip app has not been already installed)
 5.   `icl::protoip::make_template -project_name my_project1 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
 6.   edit `ip_design/src/foo_user.cpp` and `ip_design/src/foo_user.m` file according to your algorithm or skip this step to build the example design 
+7.   create input test vectors with random data `tclapp::icl::protoip::make_rand_stimuli -project_name my_project0`
 7.   `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c` (NOTE: not mandatory command) 
 8.   `tclapp::icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test xsim` (NOTE: not mandatory command) 
 10.   `icl::protoip::ip_design_build -project_name my_project0` 
 12.   `icl::protoip::ip_prototype_build -project_name my_project0`
-13.   Connected and power on an evaluation board to an host computer through an Ethernet and a USB JTAG cable.
+13.   Connect and power on the Evaluation Board to the host system. Please refer to the Evaluation Board vendor's user guides for the setup procedure:
+
+	* [Zedboard](Zedboard)
+	* [Microzed](Microzed)
+	* [ZC702](ZC702)
+	* [ZC706](ZC706)
+
+	The following connections are required:
+	
+	* USB JTAG programming cable for programming the FPGA
+	* UART-USB cable for connecting to a serial terminal
+	* Ethernet cable
+	
+	**NOTE:** please configure the the host's Ethernet card with a fixed IP
+	
+	<div style="text-align:center" markdown="1">
+	<img src="figures/UG001.016.jpg" width="600px" />
+	</div>
+1. Open a serial terminal with the following settings: baud Rate to 115200, parity to None and data Bits to 8.
 14.   `icl::protoip::ip_prototype_load -project_name my_project0` 
-16.    `tclicl::protoip::ip_prototype_test -project_name my_project0 -num_test 10` 
+15.   The following messages will be shown on the serial terminal if UDP/IP server configuration has been selected.
+
+	<br><br>
+	<div style="text-align:center" markdown="1">
+	<img src="figures/UG002.008.jpg" width="600px" />
+	</div>
+	<br><br>
+
+16.   `tclicl::protoip::ip_prototype_test -project_name my_project0 -num_test 10` 
+17.   Test results will be logged into ip\_prototype/test/results/my\_project0 folder.
 
 
 ### Commands:
@@ -223,6 +251,44 @@ where:
 
  `ip_design_build_debug -project_name my_project0`
 
+***make\_rand\_stimuli***
+
+*Description:*
+ 
+   Create input vectors with random data (-5,5) to be used as stimuli 
+   by ip\_design\_test. 
+
+  This command must be run only after 'make\_template' command.
+
+
+*Arguments:*
+
+	-project_name <arg>
+	[-input <arg>]
+	[-output <arg>]
+	[-usage|-u]
+	
+
+where:
+
+- `project\_name` is the name given to the project *(It's a mandatory field !)*
+
+- `input` is the input vector name,size and type separated by ':' symbol. Type can be: float or fix:xx:yy, where 'xx' is the integer length and 'yy' the fraction length. Input command can be repeated for every input vector to update. **NOTE:** all inputs and outputs must be of the same type: float or fix.
+
+- `output` is the input vector name,size and type separated by ':' symbol. Type can be: float or fix:xx:yy, where 'xx' is the integer length and 'yy' the fraction length. Input command can be repeated for every output vector to update. **NOTE:** all inputs and outputs must be of the same type: float or fix.
+
+
+- `usage|-u` or `help|h` is the help message
+
+  
+
+*Example:*
+
+ `ip_design_make_rand_stimuli -project_name my_project0`
+
+  `ip_design_make_rand_stimuli -project_name my_project0 -input x1:2:fix:4:6 -output y0:3:fix:2:4`
+
+
 
 ***ip\_design\_test***
 
@@ -241,7 +307,6 @@ where:
 *Arguments:*
 
 	-project_name <arg>
-	-num_test <arg>
 	-type_test <arg>
 	[-input <arg>]
 	[-output <arg>]
@@ -253,8 +318,6 @@ where:
 where:
 
 - `project\_name` is the name given to the project *(It's a mandatory field !)*
-
-- `num\_test` is the number of test(s) to be run *(It's a mandatory field !)*
 
 - `type\_test` is the type of test(s) to be run. It is supported: C-simulation ('c'), RTL-simulation via Xilinx Xsim ('xsim') and RTL-simulation via Menthor Graphics Modelsim ('modelsim') *(It's a mandatory field !)*
 
