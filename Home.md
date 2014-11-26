@@ -11,7 +11,7 @@ _**(This is just an example, a detailed wiki will be uploaded soon !)**_
 
 ### Supported FPGA Hardware:
 
-ICL SDK4FPGA supports all Xilinx 7 Series and Zynq®-7000 FPGA devices. It supports also older architectures. Please refer to [Xilinx](http://www.xilinx.com/products/design-tools/vivado/integration/esl-design/) website for a complete list. If the design purpose is to prototype the algorithm on an Evaluation Board, only the one here below are supported now (we are committed to expand this set):
+**protoip** supports all Xilinx 7 Series and Zynq®-7000 FPGA devices. It supports also older architectures. Please refer to [Xilinx](http://www.xilinx.com/products/design-tools/vivado/integration/esl-design/) website for a complete list. If the design purpose is to prototype the algorithm on an Evaluation Board, only the one listed here below are supported now:
 
 * [ZedBoard](http://www.zedboard.org/product/zedboard) Zynq™-7000 Development Board  with Zynq XC7Z020   
 * [MicroZed](http://www.zedboard.org/product/microzed) System-On-Module with Zynq XC7Z020   
@@ -19,19 +19,19 @@ ICL SDK4FPGA supports all Xilinx 7 Series and Zynq®-7000 FPGA devices. It suppo
 * Xilinx Zynq-7000 All Programmable SoC [ZC702](http://www.xilinx.com/products/boards-and-kits/EK-Z7-ZC702-G.htm) Evaluation Kit with Zynq XC7Z020 
 
 
-### How to build quickly my first prototype (template project): 
+### How to build quickly my first prototype (using template project): 
 1.  open command prompt or terminal window 
 2.  create and move to the working directory (i.e. C:\test)  
 3.  `vivado -mode tcl` 
 4.  `tclapp::install icl::protoip` (NOTE: only if the icl::protoip app has not been already installed)
 5.   `icl::protoip::make_template -project_name my_project1 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
-6.   edit `ip_design/src/foo_user.cpp` and `ip_design/src/foo_user.m` file according to your algorithm or skip this step to build the example design 
+6.   edit `ip_design/src/foo_user.cpp` file according to your algorithm or skip this step to build the template project 
 7.   create input test vectors with random data `tclapp::icl::protoip::make_rand_stimuli -project_name my_project0`
 7.   `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c` (NOTE: not mandatory command) 
-8.   `tclapp::icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test xsim` (NOTE: not mandatory command) 
+8.   `tclapp::icl::protoip::ip_design_test -project_name my_project0 -type_test xsim` (NOTE: not mandatory command) 
 10.   `icl::protoip::ip_design_build -project_name my_project0` 
-12.   `icl::protoip::ip_prototype_build -project_name my_project0`
-13.   Connect and power on the Evaluation Board to the host system. Please refer to the Evaluation Board vendor's user guides for the setup procedure:
+12.   `icl::protoip::ip_prototype_build -project_name my_project0 -board_name zedboard`
+13.   Connect the Evaluation Board to the host system and power it on. Please refer to the Evaluation Board vendor's user guides for the setup procedure:
 
 	* [Zedboard](Zedboard)
 	* [Microzed](Microzed)
@@ -47,19 +47,25 @@ ICL SDK4FPGA supports all Xilinx 7 Series and Zynq®-7000 FPGA devices. It suppo
 	**NOTE:** please configure the the host's Ethernet card with a fixed IP
 	
 	<div style="text-align:center" markdown="1">
-	<img src="figures/UG001.016.jpg" width="600px" />
+	<img src="https://github.com/asuardi/protoip/wiki/figures/UG001.016.jpg" width="600px" />
 	</div>
+
+![](https://github.com/asuardi/protoip/wiki/figures/UG001_16.jpg)
+
 1. Open a serial terminal with the following settings: baud Rate to 115200, parity to None and data Bits to 8.
-14.   `icl::protoip::ip_prototype_load -project_name my_project0` 
-15.   The following messages will be shown on the serial terminal if UDP/IP server configuration has been selected.
+14.   `icl::protoip::ip_prototype_load -project_name my_project0 -board_name zedboard` 
+15.   The following messages will be shown on the serial terminal (UDP/IP server configuration is selected by default)
 
-	<br><br>
-	<div style="text-align:center" markdown="1">
-	<img src="figures/UG002.008.jpg" width="600px" />
-	</div>
-	<br><br>
+> 	<br><br>
+> 	<div style="text-align:center" markdown="1">
+> 	<img src="figures/UG002.008.jpg" width="600px" />
+> 	</div>
+> 	<br><br>
 
-16.   `tclicl::protoip::ip_prototype_test -project_name my_project0 -num_test 10` 
+
+
+
+16.   `icl::protoip::ip_prototype_test -project_name my_project0 -num_test 10` 
 17.   Test results will be logged into ip\_prototype/test/results/my\_project0 folder.
 
 
@@ -237,7 +243,7 @@ Open the project named 'project_name' in the Vivado HLS GUI to debug the IP hard
 *Arguments:*
 
 	-project_name <arg>
-	[-FPGA_name <arg>]
+	[-usage|-u]
 
 where:
 
@@ -347,7 +353,7 @@ where:
 Open the project named 'project\_name' in the Vivado HLS GUI to run a 
   C/RTL simulation.
 
-  This command must be run only after 'make\_template' command.
+  This command must be run only after 'ip\_design\_test' command.
 
 
 *Arguments:*
