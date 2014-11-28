@@ -5,14 +5,14 @@
 <img src="https://github.com/asuardi/protoip/wiki/figures/logo.jpg" width="600px" />
 </div>
 
-**Protoip** enables scientists and engineers for quickly prototyping **C-based algorithms** in FPGA hardware (Xilinx Zynq™), in just 4 steps:
+**Protoip** enables scientists and engineers for quickly prototyping **C-based algorithms** in FPGA hardware (Xilinx Zynq™) in just 4 steps:
 
 1. Pick up and configure a customizable design template
 2. Code the algorithm using C language
 3. Verify the algorithm behaviour through a C/RTL simulation
 4. Build the prototype and test the algorithm with an Hardware in the loop experimental setup
 
-**Protoip** comes a collection of [library functions](protoip_functions) which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](xilinx_flow)) or through a Matlab interface ([Matlab design flow](matlab_flow)).
+**Protoip** comes a collection of [library functions](functions) which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](xilinx_flow)) or through a Matlab interface ([Matlab design flow](matlab_flow)).
 
 **Protoip** requires only:
 
