@@ -22,7 +22,7 @@
 
 
 
-### How to build quickly my first prototype (using template project):
+### How to build quickly my first prototype (using PL template project):
 
 - [Xilinx Vivado design flow example design](#example_xilinx)
 - [Matlab design flow example design](#example_matlab)

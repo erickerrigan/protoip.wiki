@@ -1,6 +1,5 @@
 # Software
 
-
 ### Xilinx Vivado based design flow:
 
 * Xilinx [Vivado Design Suite](http://www.xilinx.com/products/design-tools/vivado/index.htm) (minimum supported version is 2014.3) with Vivado High-Level Synthesis installed on a Window or Linux PC (a free 30-day Evaluation is available from [Xilinx](http://www.xilinx.com/support/download.html) website)

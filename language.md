@@ -7,5 +7,5 @@ However during the last years, High Level Synthesis tools enhancement has closed
 To give an idea about the effort required designing algorithms on an FPGA, the two charts here below give you some numbers based on my personal experience as FPGA engineer:
 
 <div style="text-align:center" markdown="1">
-<img src="figures/GS.002.jpg" width="600px" />
+<img src="https://github.com/asuardi/protoip/wiki/figures/GS.002.jpg" width="600px" />
 </div>

@@ -66,7 +66,7 @@ and 1 output vector:
 
 - y0[3] fixed point (integer length 3 and fraction length 2)
   
-`make_template -project_name my_project0 -input x0:1:fix:4:2 -input x1:2:fix:6:4 -output y0:3:fix:3:2`
+`make_template -type PL -project_name my_project0 -input x0:1:fix:4:2 -input x1:2:fix:6:4 -output y0:3:fix:3:2`
   
 *Example 2:*
 
@@ -79,7 +79,7 @@ and 1 output vector:
  
 - y0[4] floating point
   
-`make_template -project_name my_project0 -input x0:1:float -input x1:2:float -output y0:4:float`
+`make_template -type PL -project_name my_project0 -input x0:1:float -input x1:2:float -output y0:4:float`
 
 **Matlab design flow**
 
@@ -110,7 +110,7 @@ where:
 
 delete project named 'my\_project0'
 
-`ip\_design\_delete -project_name my_project0`
+`ip_design_delete -project_name my_project0`
 
 <a name="ip_design_duplicate"></a>
 ----------
@@ -141,7 +141,7 @@ where:
 
 Copy of 'my\_project0' project and save it as 'my\_project1'
 
-`ip\_design\_duplicate -from my_project0 -to my_project1`
+`ip_design_duplicate -from my_project0 -to my_project1`
 
 
 <a name="ip_design_build"></a>
@@ -189,9 +189,9 @@ where:
 
 *Example:*
 
- `ip_design_build -project_name my_project0`
+`ip_design_build -project_name my_project0`
 
-  `ip_design_build -project_name my_project0 -input x1:2:fix:4:6 -output y0:3:fix:2:4 -fclk 150 -FPGA_name xc7z020clg484-1`
+`ip_design_build -project_name my_project0 -input x1:2:fix:4:6 -output y0:3:fix:2:4 -fclk 150 -FPGA_name xc7z020clg484-1`
 
 <a name="ip_design_build_debug"></a>
 ----------
