@@ -1,23 +1,49 @@
 
-#protoip functions
+#Protoip functions
+
+function which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](xilinx_flow)) or through a Matlab interface ([Matlab design flow](matlab_flow)):
+
+ 
+- [make\_template](#make_template)
+- [ip\_design\_delete](#ip_design_delete)
+- [ip\_design\_duplicate](#ip_design_duplicate)
+- [ip\_design\_build](#ip_design_build)
+- [ip\_design\_build\_debug](#ip_design_build_debug)
+- [make\_rand\_stimuli](#make_rand_stimuli)
+- [ip\_design\_test](#ip_design_test)
+- [ip\_design\_test\_debug](#ip_design_test_debug)
+- [ip\_prototype\_build](#ip_prototype_build)
+- [ip\_prototype\_build\_debug](#ip_prototype_build_debug)
+- [ip\_prototype\_load](#ip_prototype_load)
+- [ip\_prototype\_load\_debug](#ip_prototype_load_debug)
+- [ip\_prototype\_test](#ip_prototype_test)
 
 
-***make\_template***
+
+
+
+<a name="make_template"></a>
+----------
+### make\_template
 
 *Description:*
  
 Build an IP prototype project template in the [WORKING DIRECTORY] according to the specified input and outputs vectors. The project configuration parameters report is available in
 [WORKING  DIRECTORY]/doc/project\_name/ip\_configuration\_parameters.txt.
 
+**Xilinx Vivado design flow**
 
 *Arguments:*
 
+	-type <arg>	
 	-project_name <arg>
 	-input <arg>
 	-output <arg>
 	[-usage|-u]
 
 where:
+
+- `type` is the template project type. Now only a template with the algorithm running inside the FPGA programmable logic is supported ('PL'). *(It's a mandatory field !)*
 
 - `project\_name` is the name given to the project *(It's a mandatory field !)*
 
@@ -55,9 +81,12 @@ and 1 output vector:
   
 `make_template -project_name my_project0 -input x0:1:float -input x1:2:float -output y0:4:float`
 
+**Matlab design flow**
 
 
-***ip\_design\_delete***
+<a name="ip_design_delete"></a>
+----------
+### ip\_design\_delete
 
 *Description:*
  
@@ -83,8 +112,9 @@ delete project named 'my\_project0'
 
 `ip\_design\_delete -project_name my_project0`
 
-
-***ip\_design\_duplicate***
+<a name="ip_design_duplicate"></a>
+----------
+### ip\_design\_duplicate
 
 *Description:*
  
@@ -114,7 +144,9 @@ Copy of 'my\_project0' project and save it as 'my\_project1'
 `ip\_design\_duplicate -from my_project0 -to my_project1`
 
 
-***ip\_design\_build***
+<a name="ip_design_build"></a>
+----------
+### ip\_design\_build
 
 *Description:*
  
@@ -161,8 +193,9 @@ where:
 
   `ip_design_build -project_name my_project0 -input x1:2:fix:4:6 -output y0:3:fix:2:4 -fclk 150 -FPGA_name xc7z020clg484-1`
 
-
-***ip\_design\_build\_debug***
+<a name="ip_design_build_debug"></a>
+----------
+### ip\_design\_build\_debug
 
 *Description:*
  
@@ -188,7 +221,9 @@ where:
 
  `ip_design_build_debug -project_name my_project0`
 
-***make\_rand\_stimuli***
+<a name="make_rand_stimuli"></a>
+----------
+### make\_rand\_stimuli
 
 *Description:*
  
@@ -233,8 +268,9 @@ where:
   `ip_design_make_rand_stimuli -project_name my_project0 -input x1:2:fix:4:6 -output y0:3:fix:2:4`
 
 
-
-***ip\_design\_test***
+<a name="ip_design_test"></a>
+----------
+### ip\_design\_test
 
 *Description:*
  
@@ -284,7 +320,9 @@ where:
 
   `ip_design_test -project_name my_project0 -num_test 1 -type_test c -input x1:2:fix:4:6 -output y0:3:fix:2:4 -fclk 150 -FPGA_name xc7z020clg484-1`
 
-***ip\_design\_test\_debug***
+<a name="ip_design_test_debug"></a>
+----------
+### ip\_design\_test\_debug
 
 *Description:*
  
@@ -316,8 +354,9 @@ where:
  `ip_design_test_debug -project_name my_project0 -type_test c`
 
 
-
-***ip\_prototype\_build***
+<a name="ip_prototype_build"></a>
+----------
+### ip\_prototype\_build
 
 *Description:*
  
@@ -364,8 +403,9 @@ where:
 
  `ip_prototype_build -project_name my_project0 -board_name zedboard`
 
-
-***ip\_prototype\_build\_debug***
+<a name="ip_prototype_build_debug"></a>
+----------
+### ip\_prototype\_build\_debug
 
 *Description:*
  
@@ -403,8 +443,9 @@ where:
  `ip_prototype_build_debug -project_name my_project0 -board_name zedboard`
 
 
-
-***ip\_prototype\_load***
+<a name="ip_prototype_load"></a>
+----------
+### ip\_prototype\_load
 
 *Description:*
  
@@ -451,8 +492,9 @@ where:
 `ip_prototype_load -project_name my_project0  -board_name zedboard -type_eth udp -mem_base_address 33554432`
 
 
-
-***ip\_prototype\_load***
+<a name="ip_prototype_load_debug"></a>
+----------
+### ip\_prototype\_load\_debug
 
 *Description:*
  
@@ -487,8 +529,9 @@ where:
  `ip_prototype_load_debug -project_name my_project0 -board_name zedboard`
 
 
-
-***ip\_prototype\_test***
+<a name="ip_prototype_test"></a>
+----------
+### ip\_prototype\_test
 
 *Description:*
  

@@ -12,16 +12,13 @@
 3. Verify the algorithm behaviour through a C/RTL simulation
 4. Build the prototype and test the algorithm with an Hardware in the loop experimental setup
 
+**Protoip** comes a collection of [library functions](protoip_functions) which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](xilinx_flow)) or through a Matlab interface ([Matlab design flow](matlab_flow)).
 
 **Protoip** requires only:
 
 - [C/C++ programming expertises](language)
 - [*Software*](software): Xilinx [Vivado Design Suite](http://www.xilinx.com/products/design-tools/vivado/index.htm) (minimum supported version is 2014.3) with Vivado High-Level Synthesis installed on a Window or Linux PC (a free 30-day Evaluation is available from [Xilinx](http://www.xilinx.com/support/download.html) website)
 - [*Hardware*](hardware): a supported Xilinx Zynq™-based FPGA evaluation board 
-
-**Protoip** comes a collection [Tcl library functions](protoip_functions) which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](protoip_functions)) or through a [Matlab interface](matlab_functions) ([Matlab design flow]()).
-
-
 
 
 
@@ -37,7 +34,7 @@
 2.  create and move to the working directory (i.e. C:\test)  
 3.  `vivado -mode tcl` 
 4.  `tclapp::install icl::protoip` (NOTE: only if the icl::protoip app has not been already installed)
-5.   `icl::protoip::make_template -project_name my_project1 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
+5.   `icl::protoip::make_template -type PL -project_name my_project1 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
 6.   edit `ip_design/src/foo_user.cpp` file according to your algorithm or skip this step to build the template project 
 7.   create input test vectors with random data `tclapp::icl::protoip::make_rand_stimuli -project_name my_project0`
 7.   `icl::protoip::ip_design_test -project_name my_project0 -type_test c` (NOTE: not mandatory command) 
