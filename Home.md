@@ -19,9 +19,7 @@
 - [*Software*](software): Xilinx [Vivado Design Suite](http://www.xilinx.com/products/design-tools/vivado/index.htm) (minimum supported version is 2014.3) with Vivado High-Level Synthesis installed on a Window or Linux PC (a free 30-day Evaluation is available from [Xilinx](http://www.xilinx.com/support/download.html) website)
 - [*Hardware*](hardware): a supported Xilinx Zynq™-based FPGA evaluation board 
 
-**Protoip** comes a collection Tcl library functions which can be used from within the FPGA vendor design tool (Xilinx Vivado design flow) or Matlab software (Matlab design flow).
-
-
+**Protoip** comes a collection [Tcl library functions](protoip_functions) which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](protoip_functions)) or through a [Matlab interface](matlab_functions) ([Matlab design flow]()).
 
 
 
@@ -29,11 +27,11 @@
 
 ### How to build quickly my first prototype (using template project):
 
-- [Xilinx Vivado design flow](#example_xilinx)
-- [Matlab design flow](#example_matlab)
+- [Xilinx Vivado design flow example design](#example_xilinx)
+- [Matlab design flow example design](#example_matlab)
 
 <a name="example_xilinx"></a>
-##### Xilinx Vivado design flow
+##### Xilinx Vivado design flow example design
 
 1.  open command prompt or terminal window 
 2.  create and move to the working directory (i.e. C:\test)  
@@ -84,7 +82,7 @@
 
 
 <a name="example_matlab"></a>
-##### Matlab design flow
+##### Matlab design flow example design
 
 
 
