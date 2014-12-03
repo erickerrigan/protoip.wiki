@@ -16,9 +16,9 @@ This template targets users who would like to implement an algorithm using the F
 
 As algorithm, it is intended to be a mathematical or logical function that:
 
-1.  receives input data in the form of vectors
+1.  receives input data in the form of **vectors or scalars (NO matrices)**
 2.  performs computation
-3.  returns the results data in the form of vectors
+3.  returns the results data in the form of **vectors or scalars (NO matrices)**
 
 <br>
 <br>
@@ -27,6 +27,9 @@ As algorithm, it is intended to be a mathematical or logical function that:
 </div>
 <br>
 <br>
+
+
+**NOTE:** data in matrix format are supported only within the user function !  
 
 To use this template:
 
@@ -59,3 +62,29 @@ and 1 output vector:
 `make_template -type PL -project_name my_project0 -input x0:1:float -input x1:2:float -output y0:4:float`
 
 **Matlab design flow**
+
+*Example 1:*
+
+IP prototype with 2 inputs vectors:
+ 
+- x0[10] is fixed-point (integer length 4 and fraction length 2)
+- x1[2] is fixed-point (integer length 6 and fraction length 2)
+  
+and 1 output vector: 
+
+- y0[3] fixed point (integer length 3 and fraction length 2)
+  
+`make_template('type','PL','project_name','my_project0','input','x0:10:fix:4:2','input','x1:2:fix:6:2','output','y0:3:fix:3:2')`
+  
+*Example 2:*
+
+IP prototype with 2 inputs vectors: 
+
+- x0[1] floating point
+- x1[2] floating point
+  
+and 1 output vector:
+ 
+- y0[4] floating point
+  
+`make_template('type','PL','project_name','my_project0','input','x0:1:float','input','x1:2:float','output','y0:4:float)`

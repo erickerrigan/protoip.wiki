@@ -3,6 +3,8 @@
 ----------
 ## Before you start:
 
+
+
 - **Install [*Xilinx software*](software)**
 - **Verify** that following **environmental** variables have been setup for your system. Please modify the paths according to your system installation directories.
 
@@ -15,11 +17,11 @@
 
 - **Install protoip application:**
 	1. Open Vivado GUI
-	2. Open Tclstore panel
+	2. Open Tcl store panel
 
 
 		<div style="text-align:center" markdown="1">
-		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_001.jpg" width="600px" />
+		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_001.JPG" width="600px" />
 		</div>
 
 
@@ -28,23 +30,23 @@
 
 
 		<div style="text-align:center" markdown="1">
-		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_002.jpg" width="600px" />
+		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_002.JPG" width="600px" />
 		</div>
 
 	4. Install **protoip** application
 
 
 		<div style="text-align:center" markdown="1">
-		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_003.jpg" width="600px" />
+		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_003.JPG" width="600px" />
 		</div>
-
+<br>
 		<div style="text-align:center" markdown="1">
-		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_004.jpg" width="600px" />
+		<img src="https://github.com/asuardi/protoip/wiki/figures/Vivado_install_004.JPG" width="600px" />
 		</div>
 
 
 
-	5. Close Tclstore panel
+	5. Close Tcl store panel
 
 
 
@@ -54,7 +56,7 @@
 	2.  Open Vivado: `vivado -mode tcl -nolog -nojournal` 
 	3.  Refresh the catalogue: `tclapp:refresh_catalog`
 	4.  Install **protoip** application: `tclapp::install icl::protoip`
-	5.  Exit form Vivado: `exit`
+	5.  Exit from Vivado: `exit`
 	
 	NOTE: it is recommended to check periodically if there is available a new protoip **release**.
 

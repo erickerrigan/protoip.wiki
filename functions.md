@@ -9,7 +9,7 @@ function which can be used directly from within the FPGA vendor design tool ([Xi
 - [ip\_design\_duplicate](#ip_design_duplicate)
 - [ip\_design\_build](#ip_design_build)
 - [ip\_design\_build\_debug](#ip_design_build_debug)
-- [make\_rand\_stimuli](#make_rand_stimuli)
+- [make\_rand\_stimuli](#make_rand_stimuli) (only with Xilinx Vivado design flow)
 - [ip\_design\_test](#ip_design_test)
 - [ip\_design\_test\_debug](#ip_design_test_debug)
 - [ip\_prototype\_build](#ip_prototype_build)
@@ -45,7 +45,7 @@ where:
 
 - `type` is the template project type. Now only a template with the algorithm running inside the FPGA programmable logic is supported ('PL'). *(It's a mandatory field !)*
 
-- `project\_name` is the name given to the project *(It's a mandatory field !)*
+- `project_name` is the name given to the project *(It's a mandatory field !)*
 
 - `input` is the input vector name,size and type separated by ':' symbol. Type can be: float or fix:xx:yy, where 'xx' is the integer length and 'yy' the fraction length. Input command can be repeated for every input vector. **NOTE:** all inputs and outputs must be of the same type: float or fix. *(It's a mandatory field !)*
 
@@ -83,6 +83,53 @@ and 1 output vector:
 
 **Matlab design flow**
 
+For help information type `make_template` and press F1 key.
+
+*Arguments:*
+
+	'type', 'value'	
+	'project_name', 'value'
+	'input', 'value'
+	'output', 'value'
+
+
+where:
+
+- `type` is the template project type. Now only a template with the algorithm running inside the FPGA programmable logic is supported ('PL'). *(It's a mandatory field !)*
+
+- `project_name` is the name given to the project *(It's a mandatory field !)*
+
+- `input` is the input vector name,size and type separated by ':' symbol. Type can be: float or fix:xx:yy, where 'xx' is the integer length and 'yy' the fraction length. Input command can be repeated for every input vector. **NOTE:** all inputs and outputs must be of the same type: float or fix. *(It's a mandatory field !)*
+
+- `output` is the input vector name,size and type separated by ':' symbol. Type can be: float or fix:xx:yy, where 'xx' is the integer length and 'yy' the fraction length. Input command can be repeated for every output vector. **NOTE:** all inputs and outputs must be of the same type: float or fix. *(It's a mandatory field !)*
+
+
+*Example 1:*
+
+IP prototype with 2 inputs vectors:
+ 
+- x0[10] is fixed-point (integer length 4 and fraction length 2)
+- x1[2] is fixed-point (integer length 6 and fraction length 2)
+  
+and 1 output vector: 
+
+- y0[3] fixed point (integer length 3 and fraction length 2)
+  
+`make_template('type','PL','project_name','my_project0','input','x0:10:fix:4:2','input','x1:2:fix:6:2','output','y0:3:fix:3:2')`
+  
+*Example 2:*
+
+IP prototype with 2 inputs vectors: 
+
+- x0[1] floating point
+- x1[2] floating point
+  
+and 1 output vector:
+ 
+- y0[4] floating point
+  
+`make_template('type','PL','project_name','my_project0','input','x0:1:float','input','x1:2:float','output','y0:4:float)`
+
 
 <a name="ip_design_delete"></a>
 ----------
@@ -92,6 +139,7 @@ and 1 output vector:
  
 Delete a project from [WORKING DIRECTORY].
 
+**Xilinx Vivado design flow**
 
 *Arguments:*
 
@@ -100,9 +148,30 @@ Delete a project from [WORKING DIRECTORY].
 
 where:
 
-- `project\_name` is the name given to the project *(It's a mandatory field !)*
+- `project_name` is the name given to the project *(It's a mandatory field !)*
 
 - `usage|-u` or `help|h` is the help message
+
+  
+
+*Example:*
+
+delete project named 'my\_project0'
+
+`ip_design_delete -project_name my_project0`
+
+**Matlab design flow**
+
+For help information type `make_template` and press F1 key.
+
+*Arguments:*
+
+	'project_name', 'value'
+
+where:
+
+- `project_name` is the name given to the project *(It's a mandatory field !)*
+
 
   
 
