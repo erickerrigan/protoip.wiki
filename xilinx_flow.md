@@ -1,10 +1,10 @@
 # Xilinx Vivado design flow
 
 ----------
-## Before start:
+## Before you start:
 
-- install [*Xilinx software*](software)
-- verify that following environmental variables have been set on your system. Please modify the paths according to your system installation directories.
+- **Install [*Xilinx software*](software)**
+- **Verify** that following **environmental** variables have been setup for your system. Please modify the paths according to your system installation directories.
 
 	Xilinx Vivado suite:
 
@@ -13,12 +13,21 @@
 		PATH "C:\Xilinx\Vivado_HLS\2014.4\bin"
 		PATH "C:\Xilinx\SDK\2014.4\bin"
 
-- install protoip application:
+- **Install protoip application:**
 	1. Open Vivado GUI
-	2. tclapp:refresh_catalog
-	3. tclapp:install protoip
+	2. Open Tclstore panel
+	3. Refresh the catalogue
+	4. Install **protoip** application
+
+	or
+
+	1.  Open command prompt (or terminal window)
+	2.  Open Vivado: `vivado -mode tcl -nolog -nojournal` 
+	3.  Refresh the catalogue: `tclapp:refresh_catalog`
+	4.  Install **protoip** application: `tclapp::install icl::protoip`
+	5.  Exit form Vivado: `exit`
 	
-	NOTE: it is raccomanded to check periodically if there is available a new protoip **release**.
+	NOTE: it is recommended to check periodically if there is available a new protoip **release**.
 
 ----------
 ## Design goal:
