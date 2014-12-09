@@ -18,7 +18,7 @@
 	2. Create a directory where protoip Matlab interface will be installed to
 	4. Install **protoip** application
 
-			urlwrite('https://raw.githubusercontent.com/asuardi/protoip/master/matlab_interface/protoip_matlab_installer.m', 'protoip_matlab_installer.m');
+			urlwrite('https://raw.githubusercontent.com/asuardi/protoip/master/protoip_matlab_interface/protoip_matlab_installer.m', 'protoip_matlab_installer.m');
 			protoip_matlab_installer
 
 	
