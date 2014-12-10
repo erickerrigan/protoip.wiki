@@ -63,7 +63,7 @@
 ----------
 ## Design goal:
 
-
+Quickly prototyping **C-based algorithms** in FPGA hardware (Xilinx Zynq™) using Xilinx Vivado software interface.
 
 ----------
 ## Design steps:
@@ -77,24 +77,44 @@
 <a name="step_1"></a>
 ### 1. Customize design template
 
+The user can select a [project template](Design_templates) among the ones available and customize it using the `make\_template` function.  
+
 <a name="step_2"></a>
 ### 2. Algorithm coding
 
-Users can code their algorithm editing the *IP\_design/src/foo\_user.cpp* file using C/C++ language.  An header file, *IP\_design/src/foo\_user\_data.h*, is used to declare the include libraries, the size `N=max_vector_length` of the input and output vectors, and the data type definitions.  
-Please **do not edit the `foo_user` function declaration:**
+Users can code their algorithm editing the *ip\_design/src/foo\_user.cpp* file using C/C++ language.  
+
+The header file *ip\_design/src/foo\_user\_data.h* (**do NOT edit the foo\_data.h**)  contains constants definition and typedef that can be used by `foo_user.cpp`. For every inputs and outputs the following constants and typedef are defined:
+
+| Constant/Typedef name        | Description           | 
+| ------------- |-------------| 
+| `FLOAT_FIX_xxx_IN ` | Define input vector named *xxx* type: 1 if fixed-point, 0 is floating-point |
+| `FLOAT_FIX_yyy_OUT ` | Define output vector named *yyy* type: 1 if fixed-point, 0 is floating-point |
+| `xxx_IN_INTEGERLENGTH ` | Define input vector named *xxx* integer length in bits. Its is valid only if fixed-point is used.|
+| `yyy_OUT_INTEGERLENGTH ` | Define output vector named *yyy* integer length in bits. Its is valid only if fixed-point is used.|
+| `xxx_IN_FRACTIONLENGTH ` | Define input vector named *xxx* fraction length in bits. Its is valid only if fixed-point is used.|
+| `yyy_OUT_FRACTIONLENGTH ` | Define output vector named *yyy* fraction length in bits. Its is valid only if fixed-point is used.|
+| `xxx_IN_LENGTH ` | Define input vector named *xxx* number of elements.|
+| `yyy_OUT_LENGTH ` | Define output vector named *yyy* number of elements.|
+| `data_t_xxx_in ` | Define input vector named *xxx* data type. It can be fixed-point of floating point.|
+| `data_t_yyy_out ` | Define output vector named *yyy* data type. It can be fixed-point of floating point.|
 
 
-	void foo_user(  data_t_* ...[*],
-					data_t_* ...[*],
-					data_t_* ...[*])
+  
+`foo_user` function declaration (**do NOT edit**):
 
-where `...` are the input and output vector names declared respectively in the `(input_vectors)` and `(output_vectors)` configuration parameters nad .
 
-Algorithm is intended a mathematical or logical function that:
+	void foo_user(  data_t_xxx_in xxx_in_int[xxx_IN_LENGTH],
+					data_t_yyy_out yyy_out_int[yyy_OUT_LENGTH])
 
-1.  receives input data `(input_vectors)`, namely in the form of vectors of all of the same size `(max_vector_length)`.
+
+where `xxx_in_int` and `yyy_out_int` are respectively the input and output vector.
+
+The users can edit their algorithm. As algorithm it is intended a mathematical or logical function that:
+
+1.  receives input data, namely in the form of vectors.
 2.  performs computation using the input data.
-3.  returns the results data `(output_vectors)`, namely in the form of vectors of all of the same size `(max_vector_length)`.
+3.  returns the results data, namely in the form of vectors.
 
 <br>
 <br>
@@ -104,19 +124,19 @@ Algorithm is intended a mathematical or logical function that:
 <br>
 <br>
 
-From a programming point of view, the algorithm code (*IP\_design/src/foo\_user.cpp*) is a sub function called by a top layer function, named `foo` (*IP\_design/src/foo.cpp*).  
+From a programming point of view, the algorithm code (*ip\_design/src/foo\_user.cpp*) is a sub function called by a top layer function, named `foo` (*ip\_design/src/foo.cpp*).  
 The `foo` function, which is **recommend to not edit**,  handles: 
 
-* data transfer between the FPGA external shared DDR memory (the `(input_vectors)` and `(output_vectors)` are stored in the DDR memory starting form the base address `mem_base_address`) and the algorithm code via an AXI-master interface.
+* data transfer between the FPGA external shared DDR memory are stored in the DDR memory starting from the base address `mem_base_address`) and the algorithm code via an AXI-master interface.
 * configuration data exchange with an embedded CPU into the FPGA via an AXI-slave interface.
 
 ##### Circuit architecture REMARKS
 
-The proposed architecture guarantee:
+The proposed architecture:
 
-* guarantees a data high bandwidth between user algorithm and shared DDR memory.
+* guarantees a high data bandwidth between user algorithm and shared DDR memory.
 * unloads the CPU from transferring data directly to/from the user algorithm (very low bandwidth available) and makes the CPU free to execute any other software functions.
-* is the base line circuit architecture for building an heterogeneous system where the user algorithm is split between CPU and IP.https://github.com/asuardi/protoip/wiki/figures
+* is the base line circuit architecture for building an heterogeneous system where the user algorithm is split between CPU and IP.
 
 <div style="text-align:center" markdown="1">
 <img src="https://github.com/asuardi/protoip/wiki/figures/UG001.006.jpg" width="600px" />
@@ -124,173 +144,253 @@ The proposed architecture guarantee:
 
 
 
-
 <a name="step_3"></a>
 ### 3. C/RTL simulation
 
 
-##### Design phase 4 parameters:
+**protoip** allows the users to verify the numerical and behavioural correctness of their coded algorithm abstracting many low level FPGA verification details.
 
-	project_name	
-	float_fix
-	bits_word_integer_length
-	bits_word_fraction_length
-	fclk
-	FPGA_name
-	num_simulation
-	rtl_simulator
-	MatlabPath
+The users can:
 
-ICL SDK4FPGA framework allows the users to verify the numerical and behavioral correctness of  their coded algorithm abstracting many low level FPGA verification details. The users can generate stimulus for their algorithm and analyze the simulation results using Matlab software, respectively editing functions *ip\_design/src/write_stimulus.m* and *ip\_design/src/read\_results.m* files code.
-
-Two types of simulation are supported:
-
-##### c-simulation
-
-Vivado HLS software automatically builds a bit accurate c-model of the user algorithm. Therefore running a c-simulaiton is possible to verify correctness of the coded algorithm form a numeric point of view.
-
-To run a c-simulation: 
- 
-1. open Command Prompt Window (or Linux console)  
-2. type: *vivado_hls -f ip\_design\_test\_csim.tcl*  
-3. test results are logged into *ip\_design/test\_csim/results* folder
-
-**NOTE:** all the simulation steps can be repeated automatically setting the `num_simulation` configuration parameter.
+1.  generate random stimuli for their algorithm using the `make_rand_stimuli` function. (i.e.
+	`icl::protoip::ip_design_make_rand_stimuli -project_name my_project0`)
+2.  run a C or RTL simulation using the `ip_design_test` function. (i.e. `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c`)
+3.  analyse the results stored in *ip_design/test/results/project\_name/yyy\_out\_log.dat*. Where *yyy* is the output vector name. 
 
 <div style="text-align:center" markdown="1">
 <img src="figures/UG001.007.jpg" width="600px" />
 </div>
 
+**protoip** provides also a graphical (Eclipse-based) debug interface that can be use to debug the algorithm C/C++ code by the user. Calling the function `ip_design_test_debug` (`icl::protoip::ip_design_test_debug -project_name my_project0 -type_test c`), **protoip** opens the  Vivado HLS GUI.
+
+
+Two types of simulation are supported:
+
+##### c-simulation
+
+**protoip** calls Vivado HLS software automatically to build a bit accurate c-model of the user algorithm. Therefore running a c-simulation is possible to verify correctness of the coded algorithm form a numeric point of view.
+
+To run a c-simulation call the function `ip_design_test` with `type_test` parameters set to `c`.  
+
+*Example:*
+
+ `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c`
+
+
 
 ##### RTL-simulation
 
-Vivado HLS software automatically builds an RTL circuit representing the user algorithm. Therefore running a RTL-simulaiton is possible to verify correctness of the coded algorithm form both a numeric and digital signals point of view.
+**protoip** calls Vivado HLS software automatically to build an RTL circuit representing the user algorithm. Therefore running a RTL-simulaiton is possible to verify correctness of the coded algorithm form both a numeric and digital signals point of view.
 
-To run a RTL-simulation:  
-
-1. open Command Prompt Window (or Linux console) 
-2. type: *vivado_hls -f ip\_design\_test\_rtlsim.tcl*  
-3. test results are logged into *ip\_design/test\_rtlsim/results* folder
+To run a RTL-simulation call the function `ip_design_test` with `type_test` parameters set to `xsim`. 
 
 **NOTE:** RTL-simulation can take very long time depending on the complexity of the coded algorithm
+
+
+*Example:*
+
+ `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test xsim`
+
+
 
 
 
 <a name="step_4"></a>
 ### 4. Build the prototype and test the algorithm with an Hardware in the loop experimental setup
 
+When the test phase based on c/RTL simulation has been completed, the users can build the prototype and test the algorithm with an Hardware in the loop experimental setup. To do that, the following procedure must followed:
 
+1. [Build the circuit (IP) representing the algorithm](#phase_41)
+2. [Build the Hardware In the Loop (HIL) experimental setup (prototyping setup)](#phase_42)
+3. [Power up the prototype](#phase_43)
+4. [Test the algorithm with the Hardware In the Loop (HIL) experimental setup](#phase_44)
 
+<a name="phase_41"></a>
+##### 4.1 Build the circuit (IP) representing the algorithm
 
-	project_name	
-	float_fix
-	bits_word_integer_length
-	bits_word_fraction_length
-	fclk
-	FPGA_name
+To build the circuit representing the algorithm, **protoip** converts the C/C++ code into an RTL circuit description using Vivado HLS software tool.  
+**protoip** also package the `foo` function, thus the user algorithm into a **Xilinx IP** with a standard bus interface (AXI). This means that the generate IP can be easily integrate into more complex FPGA-based systems.
 
-**NOTE:** all these parameters **can not be changed** during the following design phases (steps 7,8)
+To build the circuit, call the function `ip_design_build`.
 
+*Examples:*
 
-When the test phase based on c/RTL simulation has been completed, the users have to build the circuit representing their mathematical algorithm, thus convert the C/C++ code into an RTL circuit description. Vivado HLS software is the tool involved in this design phase.  
-It also package the `foo` function, thus the user algorithm into a **Xilinx IP** with a standard bus interface (AXI). This means that the generate IP can be easily integrate into more complex FPGA based systems.
+`icl::protoip::ip_design_build -project_name my_project0`
 
-**NOTE:** it is possible to optimize the built circuit performance (as example reduce the delay and FPGA resources) providing "ad-hoc" compiling directives to Vivado HLS software. The use of this directives is out of the scope of this user guide. Please refer to [Vivado HLS](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_1/ug902-vivado-high-level-synthesis.pdf) documentation for details.
-
-To build the IP design:  
-
-1. open Command Prompt Window (or Linux console)
-2. type: *vivado_hls -f ip\_design\_build.tcl*
-3. Implementation report including algorithm execution time (expressed in clock cycles) and silicon resources is available *ip\_design/build/reports* folder
-4. Built IP is available into the *ip\_design/build* folder
-
-
-
+`icl::protoip::ip_design_build -project_name my_project0 -input x1:2:fix:4:6 -output y0:3:fix:2:4 -fclk 150 -FPGA_name xc7z020clg484-1`
 
 <div style="text-align:center" markdown="1">
 <img src="https://github.com/asuardi/protoip/wiki/figures/UG001.009.jpg" width="600px" />
 </div>
 
+**protoip** provides also a graphical (Eclipse-based) debug interface that can be use to add circuit implementation directives in order to to optimize the built circuit performance (as example reduce the delay and FPGA resources). Calling the function `ip_design_build_debug` (`icl::protoip::ip_design_build_debug -project_name my_project0`), **protoip** opens the Vivado HLS GUI. The use of this directives is out of the scope of this user guide. Please refer to [Vivado HLS](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_1/ug902-vivado-high-level-synthesis.pdf) documentation for details.
 
 
-### 7. IP prototype: build
 
-Once the IP has been built, the users can deploy it on a supported Evaluation Board and test it via an Hardware In the Loop (HIL) setup. Before to give a detail description of this design phase steps, the prototyping setup is presented.
+
+
+
+
+
+
+
+
+<a name="phase_42"></a>
+##### 4.2 Build the Hardware In the Loop (HIL) experimental setup (prototyping setup)
+
+Once the IP has been built, the users can build an Hardware In the Loop (HIL) experimental setup to be used to test the algorithm running on an evaluation board.
+
+As shown in Figure, 
 
 <div style="text-align:center" markdown="1">
 <img src="https://github.com/asuardi/protoip/wiki/figures/UG001.011.jpg" width="600px" />
 </div>
 
-The prototyping setup is composed of two main parts:
+the prototyping setup is composed of two main parts:
 
-* an FPGA on which is running a microprocessor (ARM based) and the user algorithm tested and built during phases 3,4,5. It should be noticed that the user algorithm, even if it is coded using C/C++ language, is not running on the microprocessor, but is an ad hoc physical circuit mapped into the FPGA logic.
+* an FPGA on which is running a microprocessor (ARM based) and the user algorithm tested and built during phases 3,4,5. It should be noticed that the user algorithm, even if it is coded using C/C++ language, is not running on the microprocessor, but is an ad-hoc physical circuit mapped into the FPGA logic.
 * a host system is a Matlab based application which allow the users to generate the stimulus data and to analyse the FPGA processed data.
 
 The host system and the FPGA communicate via Ethernet interface by means of UDP/IP or TCP/IP packets. On the FPGA side, the microprocessor runs a *baremetal* software application (the application same code can be integrated with an OS based application). It is a lwIP UDP/IP or TCP/IP server that bridges the communication between the physical Ethernet interface, the DDR memory and the designed IP. On the other hand, the host runs a UDP/IP or TCP/IP client accessible from Matlab. 
  
+To build the Hardware In the Loop (HIL) experimental setup, call the function `ip_prototype_build`.
 
-##### Design phase 6 parameters:
+*Examples:*
 
-	board_name
-	tcp_udp
-	mem_base_address
+ `icl::protoip::ip_prototype_build -project_name my_project0 -board_name zedboard`
 
- 
-
-To build the prototyping setup, the FPGA configuration file, named *bitstream*, as well the software application running on the microprocessor have to be built: 
-
-1. open Command Prompt Window (or Linux console)
-2. type: *vivado -mode tcl -source ip\_prototype\_build.tcl*  to build the FPGA configuration file
 **NOTE: this phase can take several minutes depending on the complexity of the algorithm**
-3. Implementation reports including algorithm execution time (expressed in clock cycles), silicon resources and power consumption estimation are available *ip\_prototype/build/reports* folder
-4. When Vivado Design Suite software has completed the building process, the software application running on the microprocessor has to be built as well. However, building the latter application requires a few manual steps. **At the moment is not available any scripts that automates them. It would be nice to have one.** Please refer to [SDK4FPGA_UG002](SDK4FPGA_UG002) for a detailed description.
+
+**protoip** provides also a graphical debug interface that can be use to debug the FPGA circuit. Calling the function `ip_prototype_build_debug` (`icl::protoip::ip_prototype_build_debug -project_name my_project0  -board_name zedboard`), **protoip** opens the Vivado GUI.
 
 
----
 
-### 8. IP prototype: test HIL
 
-Once the FPGA has been correctly configured, the users can run HIL tests.
-They can take full control of the designed IP directly from Matlab via a function, named `FPGAclientMATLAB`, provided within ICL SDK4FPGA framework. The source code of this function is available in *ip\_prototype/src/FPGAclientMATLAB.c* file.
 
-##### `FPGAclientMATLAB` function declaration
 
-	FPGAclientMATLAB(data_to_send,packet_type,packet_internal_ID,packet_output_size);
+
+<a name="phase_43"></a>
+##### 4.3 Power up the prototype
+
+After the prototype has been built, to power up the prototype the following procedure has to be completed:
+
+1. Connect the Evaluation Board to the host system and power it on. Please refer to the Evaluation Board vendor's user guides for the setup procedure:
+
+	* [Zedboard](Zedboard)
+	* [Microzed](Microzed)
+	* [ZC702](ZC702)
+	* [ZC706](ZC706)
+
+	The following connections are required:
+	
+	* USB JTAG programming cable for programming the FPGA
+	* UART-USB cable for connecting to a serial terminal
+	* Ethernet cable
+	
+	**NOTE:** please configure the the host's Ethernet card with a fixed IP
+	
+	<div style="text-align:center" markdown="1">
+	<img src="https://github.com/asuardi/protoip/wiki/figures/client_config.jpg" width="600px" />
+	</div>
+
+
+2. Build and start the software application (Ethernet server) running on the ARM microprocessor embedded inside the FPGA by calling the function `ip_prototype_load`. This function:
+	-  Creates and compile the Ethernet server using Xilinx SDK software
+	-  Downloads the FPGA configuration file, named *bitstream*, as well the software application running on the ARM microprocessor using Xilinx xmd software 
+	-  Starts the Ethernet server on the ARM microprocessor. If a serial terminal with the following settings (baud Rate to 115200, parity to None and data Bits to 8) is opened, the following messages will be shown on the console if UDP/IP server configuration has been selected.
+	
+	<br><br>
+	<div style="text-align:center" markdown="1">
+	<img src="https://github.com/asuardi/protoip/wiki/figures/console.jpg" width="600px" />
+	</div>
+	<br><br>
+
+3. The FPGA is now configured correctly and the algorithm can be tested with Hardware In the Loop (HIL) experimental setup. 
+
+
+To Power up the prototype, call the function `ip_prototype_load`.
+
+*Examples:*
+
+ `icl::protoip::ip_prototype_load -project_name my_project0 -board_name zedboard`
+
+
+**protoip** provides also a graphical debug interface (Eclipse-based) that can be use to debug the Ethernet server. Calling the function `ip_prototype_build_debug` (`icl::protoip::ip_prototype_load_debug -project_name my_project0  -board_name zedboard`), **protoip** opens the Xilinx SDK software.
+
+
+
+
+
+
+
+
+<a name="phase_44"></a>
+##### 4.4 Test the algorithm with the Hardware In the Loop (HIL) experimental setup
+
+Once the FPGA has been correctly configured, the users can run a test using the HIL experimental setup.
+The users can take full control (send input data and read the results) of the algorithm from an host system using the function (*FPGAclient*) provided by the provided the FPGA client API (*FPGAclientAP.h*).
+
+*FPGAclient* function declaration (**do NOT edit)**:
+
+	int FPGAclient(	double input_data[], 
+					unsigned packet_input_size,
+					unsigned Packet_type,
+					unsigned packet_internal_ID,
+					unsigned packet_output_size,
+					double output_data[], double *FPGA_time)
+	{
+	....
+	}
 
 where:
 
-* `packet_type` defines the packet type. It supports:
-	*  `packet_type=1` IP reset
-	*  `packet_type=2` IP start computation
-	*  `packet_type=3` Send input vector to the IP
-	*  `packet_type=4` Receive output vector form the IP
-* `data_to_send` is the user algorithm input data vector
-* `packet_internal_ID`is the input and output vector unique identifier. As example, let suppose the input vectors are "x0" "x1", thus `packet_internal_ID=0` for vector "x0" and `packet_internal_ID=1` for vector "x1". On the other hand, if the output vector is "y0", the associated identifier is  `packet_internal_ID=0`.
-* `packet_output_size` identify the number of data to receive form the IP. It is the size of the output vector.
+| Variable        | Description           | 
+| ------------- |-------------| 
+| `Packet_type` | defines the packet type. It supports:|
+| |*  `Packet_type=1` IP reset|
+| |*  `Packet_type=2` IP start computation|
+| |*  `Packet_type=3` Send input vector to the IP|
+| |*  `Packet_type=4` Receive output vector form the IP |
+| `data_to_send` | is the user algorithm input data vector|
+| `packet_internal_ID` | is the input and output vector unique identifier. As example, let suppose the input vectors are "x0" "x1", thus `packet_internal_ID=0` for vector "x0" and `packet_internal_ID=1` for vector "x1". On the other hand, if the output vector is "y0", the associated identifier is  `packet_internal_ID=0`.|
+| `packet_output_size` | identify the number of data to receive form the IP. It is the size of the output vector.|
+| `output_data` | is the returned algorithm output data vector|
+| `FPGA_time` | is the returned time taken to execute the algorithm on the FPGA |
+
 
 **NOTE 1:** to use the above function all the parameter has to be passed.
 
 **NOTE 2: do not modify the vector unique identifier assigned to the input and output vectors.** Please refer to *ip\_prototype\doc\readme.txt* file for using `packet_internal_ID`. 
 
-##### `FPGAclientMATLAB` function use
+To make the FPGA client API usable directly from within Xilinx Vivado software, a Matlab wrapper function is provided (`FPGAclientMATLAB`). Therefore to run the test Matlab software must be installed.
+`FPGAclientMATLAB` function declaration:
 
-To control the designed IP, `FPGAclientMATLAB` has to be called with the following order: 
+	[output_FPGA, FPGA_time] = FPGAclientMATLAB(data_to_send,Packet_type,packet_internal_ID,packet_output_size)
 
-1. **IP reset**
+where the input and output parameters are the same of the FPGA client API.
+
+The users can test the algorithm  
+
+**Editing** the Matlab file *test_HIL.m*, the users can:
+
+-  Generate stimuli for their algorithm
+-  Reset the algorithm on the FPGA calling the `FPGAclientMATLAB` function.
+   
+	Configuration:
 	* `packet_type=1`
 	* remaining parameters can have any values
 	
-	The IP variables are reset to their initial values.
+	The algortihm variables are reset to their initial values.
 
 	<div style="text-align:center" markdown="1">
 	<img src="https://github.com/asuardi/protoip/wiki/figures/UG001.013.jpg" width="600px" />
 	</div>
 
-
-2. **Send input vectors to the IP**
-
+-  Send stimuli to the algorithm running on the FPGA calling the `FPGAclientMATLAB` function.
+  
 	This step has to be repeated for each input vector to be sent to the IP
 
+	Configuration:
 	* `packet_type=3`
 	* `data_to_send` is input vector data 
 	* `packet_internal_ID` is the input vector unique identifier
@@ -302,9 +402,9 @@ To control the designed IP, `FPGAclientMATLAB` has to be called with the followi
 	<img src="https://github.com/asuardi/protoip/wiki/figures/UG001.012.jpg" width="600px" />
 	</div>
 
+-  Start the algorithm computation calling the `FPGAclientMATLAB` function.
 
-3. **IP start computation**
-
+	Configuration:
 	* `packet_type=2`
 	* remaining parameters can have any values.
 
@@ -326,10 +426,11 @@ To control the designed IP, `FPGAclientMATLAB` has to be called with the followi
 	<img src="https://github.com/asuardi/protoip/wiki/figures/UG001.014.jpg" width="600px" />
 	</div>
 
-4. **Receive output vector form the IP**
+- Receive the output vector form the FPGA and the measured execution time calling the `FPGAclientMATLAB` function. The results are stored in *ip\_prototype/test/results/project\_name/fpga\_yyy\_out\_log.dat*. Where *yyy* is the output vector name.
 
-	This step has to be repeated for each output vector to be sent to the IP
+	This step has to be repeated for each output vector received from the IP	
 
+	Configuration:
 	* `packet_type=4`
 	* `packet_internal_ID` is the output vector unique identifier
 	* `packet_output_size` is the number of data for current output vector
@@ -342,20 +443,8 @@ To control the designed IP, `FPGAclientMATLAB` has to be called with the followi
 	</div>
 
 
+- A Matlab-based golden model of the algorithm *foo_user.m* can be run on the host system usign floating-point double precision in order to compare the FPGA outputs. The golden model results are stored in *ip\_prototype/test/results/project\_name/matlab\_yyy\_out\_log.dat*. Where *yyy* is the output vector name.
 
-##### Run HIL test
-
-An example Matlab application about the use of the function is available with the Matlab script *ip\_prototype/src/HIL\_test.m*.
-
-To run the HIL test the following steps have to be done: 
-
-1. Run Matlab
-2. Set the working directory *ip\_prototype/src* 
-3. Compile the `FPGAclientMATLAB` function. Type: *mex FPGAclientMATLAB.c* Note that a C/C++ compiler has to be installed.
-4. Run *ip\_prototype/src/HIL\_test.m* script.
-5. Test results are logged into *ip\_prototype/test\_HIL/results* folder
-
-**NOTE:** all the simulation steps can be repeated automatically editing the `num_simulation` variable declared in ip\_prototype/src/HIL\_test.m* Matlab script.
 
 
 
