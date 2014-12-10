@@ -177,7 +177,7 @@ where:
 
 
 	<div style="text-align:center" markdown="1">
-	<img src="https://github.com/asuardi/protoip/wiki/figures/matlab_flow_sim_002.jpg" width="600px" />
+	<img src="https://github.com/asuardi/protoip/wiki/figures/matlab_flow_sim_003.jpg" width="600px" />
 	</div>
 
 	Two types of simulation are supported:
@@ -220,7 +220,7 @@ where:
 	The output vector is read by the Matlab application from a specific location of the virtula memory. Please refer to *doc\project_name\ip_configuration_parameters.txt* for details on how the vectors are stored in the virtual memory.
 
 	<div style="text-align:center" markdown="1">
-	<img src="https://github.com/asuardi/protoip/wiki/figures/matlab_flow_sim_003.jpg" width="600px" />
+	<img src="https://github.com/asuardi/protoip/wiki/figures/matlab_flow_sim_002.jpg" width="600px" />
 	</div>
 
 
