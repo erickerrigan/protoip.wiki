@@ -18,6 +18,8 @@ Control of a b747 aircraft with a Linear-Quadratic Regulator running on an FPGA
 
 (6 states, 2 outputs, 3 inputs, Ts=1s)
 
+LQR controller and plant model source data are available from *ip\_design/src/LQR\_example.mat* file
+
 <div style="text-align:center" markdown="1">
 <img src="https://github.com/asuardi/protoip/wiki/figures/lqr_b747.jpg" width="600px" />
 </div>
@@ -36,7 +38,7 @@ To test the LQR algorithm with the HIL experimental setup:
 1. Install protoip if it is not already installed
 2. Download the example design
 2. Open Matlab and move to the example design folder
-3. run make_matkab.m
+3. run `make_matkab.m`
 
 
 
