@@ -4,9 +4,9 @@ This section lists the example applications built with the **protoip**. All the 
 
 ## Algorithm targeting FPGA programmable logic (PL): 
 
-* [LQR controller is available in `example/lqr_controller` folder](#PL_lqr_controller)
-* [Explict MPC controller is available in `example/eMPC_controller` folder](#PL_eMPC_controller)
-* [Fast Gradient Method (FGM) controller is available in `example/fgm_controller` folder](#PL_fgm_controller)
+* [LQR controller is available in `example/PL_lqr_controller` folder](#PL_lqr_controller)
+* [Explict MPC controller is available in `example/PL_eMPC_controller` folder](#PL_eMPC_controller)
+* [Fast Gradient Method (FGM) controller is available in `example/PL_fgm_controller` folder](#PL_fgm_controller)
 
 
 <a name="PL_lqr_controller"></a>
@@ -22,7 +22,21 @@ Control of a b747 aircraft with a Linear-Quadratic Regulator running on an FPGA
 <img src="https://github.com/asuardi/protoip/wiki/figures/lqr_b747.jpg" width="600px" />
 </div>
 
+To test the LQR algorithm with the HIL experimental setup:
 
+**Xilinx Vivado design flow**
+
+1. Install protoip if it is not already installed
+2. Download the example design
+2. Open Xilinx Vivado (console mode or GUI) and move to the example design folder
+3. type `source make_vivado.tcl`
+
+**Matlab design flow**
+
+1. Install protoip if it is not already installed
+2. Download the example design
+2. Open Matlab and move to the example design folder
+3. run make_matkab.m
 
 
 
