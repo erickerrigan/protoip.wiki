@@ -157,9 +157,7 @@ The users can:
 2.  run a C or RTL simulation using the `ip_design_test` function. (i.e. `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c`)
 3.  analyse the results stored in *ip_design/test/results/project\_name/yyy\_out\_log.dat*. Where *yyy* is the output vector name. 
 
-<div style="text-align:center" markdown="1">
-<img src="figures/UG001.007.jpg" width="600px" />
-</div>
+
 
 **protoip** provides also a graphical (Eclipse-based) debug interface that can be use to debug the algorithm C/C++ code by the user. Calling the function `ip_design_test_debug` (`icl::protoip::ip_design_test_debug -project_name my_project0 -type_test c`), **protoip** opens the  Vivado HLS GUI.
 
@@ -177,6 +175,9 @@ To run a c-simulation call the function `ip_design_test` with `type_test` parame
  `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test c`
 
 
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/xilinx_flow_sim_c.jpg" width="600px" />
+</div>
 
 ##### RTL-simulation
 
@@ -192,7 +193,9 @@ To run a RTL-simulation call the function `ip_design_test` with `type_test` para
  `icl::protoip::ip_design_test -project_name my_project0 -num_test 1 -type_test xsim`
 
 
-
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/xilinx_flow_sim_xsim.jpg" width="600px" />
+</div>
 
 
 <a name="step_4"></a>
@@ -220,7 +223,7 @@ To build the circuit, call the function `ip_design_build`.
 `icl::protoip::ip_design_build -project_name my_project0 -input x1:2:fix:4:6 -output y0:3:fix:2:4 -fclk 150 -FPGA_name xc7z020clg484-1`
 
 <div style="text-align:center" markdown="1">
-<img src="https://github.com/asuardi/protoip/wiki/figures/UG001.009.jpg" width="600px" />
+<img src="https://github.com/asuardi/protoip/wiki/figures/xilinx_flow_design_build.jpg" width="600px" />
 </div>
 
 **protoip** provides also a graphical (Eclipse-based) debug interface that can be use to add circuit implementation directives in order to to optimize the built circuit performance (as example reduce the delay and FPGA resources). Calling the function `ip_design_build_debug` (`icl::protoip::ip_design_build_debug -project_name my_project0`), **protoip** opens the Vivado HLS GUI. The use of this directives is out of the scope of this user guide. Please refer to [Vivado HLS](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_1/ug902-vivado-high-level-synthesis.pdf) documentation for details.
@@ -243,7 +246,7 @@ Once the IP has been built, the users can build an Hardware In the Loop (HIL) ex
 As shown in Figure, 
 
 <div style="text-align:center" markdown="1">
-<img src="https://github.com/asuardi/protoip/wiki/figures/UG001.011.jpg" width="600px" />
+<img src="https://github.com/asuardi/protoip/wiki/figures/xilinx_flow_prototype_architecture.jpg" width="600px" />
 </div>
 
 the prototyping setup is composed of two main parts:
