@@ -2,9 +2,56 @@
 
 This section lists the example applications built with the **protoip**. All the examples are available on [GitHub](https://github.com/asuardi/protoip.git).
 
-##### Algorithm targeting FPGA programmable logic (PL): 
+## Algorithm targeting FPGA programmable logic (PL): 
 
-* LQR controller is available in `example/controller_lqr` folder
-* Explict MPC controller is available in `example/controller_eMPC` folder
-* Fast Gradient Method (FGM) controller is available in `example/controller_fgm` folder
-* Audio signal processing (CLIP algorithm) based on Fast Gradient Method (FGM) is available in `example/signal_processing_clip` folder
+* [LQR controller is available in `example/lqr_controller` folder](#PL_lqr_controller)
+* [Explict MPC controller is available in `example/eMPC_controller` folder](#PL_lqr_controller)
+* [Fast Gradient Method (FGM) controller is available in `example/fgm_controller` folder](#PL_lqr_controller)
+
+
+<a name="PL_lqr_controller"></a>
+----------
+### PL - LQR controller
+
+
+Control of a b747 aircraft with a Linear-Quadratic Regulator running on an FPGA
+
+(6 states, 2 outputs, 3 inputs, Ts=1s)
+
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/lqr_b747.jpg" width="600px" />
+</div>
+
+
+
+
+
+
+<a name="PL_eMPC_controller"></a>
+----------
+### PL - Explict MPC controller
+
+Control of an inverted pendulum with an Explict MPC controller generated using [MPT toolbox](http://people.ee.ethz.ch/~mpt/3/).
+
+(2 states, 1 outputs, 1 inputs, Ts=0.4s)
+
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/eMPC_pendulum.jpg" width="600px" />
+</div>
+
+
+
+
+<a name="PL_fgm_controller"></a>
+----------
+### PL - Fast Gradient controller
+
+
+Control of an overhead crane with Fast Gradient Algorithm (FGM) running on an FPGA
+
+(8 states, 3 outputs, 2 inputs, Ts=10ms) 
+
+
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/fgm_crane.jpg" width="600px" />
+</div>
