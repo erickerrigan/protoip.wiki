@@ -5,8 +5,8 @@ This section lists the example applications built with the **protoip**. All the 
 ## Algorithm targeting FPGA programmable logic (PL): 
 
 * [LQR controller is available in `example/lqr_controller` folder](#PL_lqr_controller)
-* [Explict MPC controller is available in `example/eMPC_controller` folder](#PL_lqr_controller)
-* [Fast Gradient Method (FGM) controller is available in `example/fgm_controller` folder](#PL_lqr_controller)
+* [Explict MPC controller is available in `example/eMPC_controller` folder](#PL_eMPC_controller)
+* [Fast Gradient Method (FGM) controller is available in `example/fgm_controller` folder](#PL_fgm_controller)
 
 
 <a name="PL_lqr_controller"></a>
