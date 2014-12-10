@@ -989,7 +989,7 @@ where `value` of:
 
 *Example:*
 
- `protoip::ip_prototype_test('project_name','my_project0','board_name','zedboard','num_test',1)`
+ `ip_prototype_test('project_name','my_project0','board_name','zedboard','num_test',1)`
  
  
  

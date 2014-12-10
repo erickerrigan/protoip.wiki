@@ -77,7 +77,7 @@ Quickly prototyping **C-based algorithms** in FPGA hardware (Xilinx Zynq™) usi
 <a name="step_1"></a>
 ### 1. Customize design template
 
-The user can select a [project template](Design_templates) among the ones available and customize it using the `make\_template` function.  
+The user can select a [project template](Design_templates) among the ones available and customize it using the `make_template` function.  
 
 <a name="step_2"></a>
 ### 2. Algorithm coding
@@ -312,7 +312,7 @@ To Power up the prototype, call the function `ip_prototype_load`.
 
 *Examples:*
 
- `icl::protoip::ip_prototype_load -project_name my_project0 -board_name zedboard`
+ `icl::protoip::ip_prototype_load -project_name my_project0  -board_name zedboard -type_eth udp`
 
 
 **protoip** provides also a graphical debug interface (Eclipse-based) that can be use to debug the Ethernet server. Calling the function `ip_prototype_build_debug` (`icl::protoip::ip_prototype_load_debug -project_name my_project0  -board_name zedboard`), **protoip** opens the Xilinx SDK software.
@@ -329,6 +329,13 @@ To Power up the prototype, call the function `ip_prototype_load`.
 
 Once the FPGA has been correctly configured, the users can run a test using the HIL experimental setup.
 The users can take full control (send input data and read the results) of the algorithm from an host system using the function (*FPGAclient*) provided by the provided the FPGA client API (*FPGAclientAP.h*).
+
+To test the algorithm with the Hardware In the Loop (HIL) experimental setup, call the function 
+`ip_prototype_test`.
+
+*Example:*
+
+ `icl::protoip::ip_prototype_test -project_name my_project0 -board_name zedboard -num_test 1`
 
 *FPGAclient* function declaration (**do NOT edit)**:
 
@@ -360,7 +367,7 @@ where:
 
 **NOTE 1:** to use the above function all the parameter has to be passed.
 
-**NOTE 2: do not modify the vector unique identifier assigned to the input and output vectors.** Please refer to *ip\_prototype\doc\readme.txt* file for using `packet_internal_ID`. 
+**NOTE 2: do not modify the vector unique identifier assigned to the input and output vectors.** Please refer to *doc\project\_name\ip_configuration_parameter.txt* file for using `packet_internal_ID`. 
 
 To make the FPGA client API usable directly from within Xilinx Vivado software, a Matlab wrapper function is provided (`FPGAclientMATLAB`). Therefore to run the test Matlab software must be installed.
 `FPGAclientMATLAB` function declaration:
@@ -369,7 +376,6 @@ To make the FPGA client API usable directly from within Xilinx Vivado software, 
 
 where the input and output parameters are the same of the FPGA client API.
 
-The users can test the algorithm  
 
 **Editing** the Matlab file *test_HIL.m*, the users can:
 
