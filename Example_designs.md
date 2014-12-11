@@ -24,7 +24,7 @@ LQR controller and plant model source data are available from *ip\_design/src/LQ
 <img src="https://github.com/asuardi/protoip/wiki/figures/lqr_b747.jpg" width="600px" />
 </div>
 
-To test the LQR algorithm with the HIL experimental setup:
+To test the LQR algorithm with the HIL experimental setup using a Zedboard:
 
 **Xilinx Vivado design flow**
 
@@ -41,7 +41,11 @@ To test the LQR algorithm with the HIL experimental setup:
 3. run `make_matkab.m`
 
 
+Closed-loop discrete-time test using the Hardware in the loop experimental setup from an initial state to the state state.
 
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/lqr_test_results.png" width="600px" />
+</div>
 
 <a name="PL_eMPC_controller"></a>
 ----------
@@ -51,11 +55,34 @@ Control of an inverted pendulum with an Explict MPC controller generated using [
 
 (2 states, 1 outputs, 1 inputs, Ts=0.4s)
 
+
+Fast Gradient Algorithm controller and plant model source data are available from *ip\_design/src/eMPC\_inverted\_pendulum.mat* file
+
 <div style="text-align:center" markdown="1">
 <img src="https://github.com/asuardi/protoip/wiki/figures/eMPC_pendulum.jpg" width="600px" />
 </div>
 
+To test the LQR algorithm with the HIL experimental setup using a Zedboard:
 
+**Xilinx Vivado design flow**
+
+1. Install protoip if it is not already installed
+2. Download the example design
+2. Open Xilinx Vivado (console mode or GUI) and move to the example design folder
+3. type `source make_vivado.tcl`
+
+**Matlab design flow**
+
+1. Install protoip if it is not already installed
+2. Download the example design
+2. Open Matlab and move to the example design folder
+3. run `make_matkab.m`
+
+Closed-loop discrete-time test using the Hardware in the loop experimental setup from an initial state to the state state.
+
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/eMPC_test_results.png" width="600px" />
+</div>
 
 
 <a name="PL_fgm_controller"></a>
@@ -67,7 +94,30 @@ Control of an overhead crane with Fast Gradient Algorithm (FGM) running on an FP
 
 (8 states, 3 outputs, 2 inputs, Ts=10ms) 
 
+Fast Gradient Algorithm controller and plant model source data are available from *ip\_design/src/FGM\_example.mat* file
 
 <div style="text-align:center" markdown="1">
 <img src="https://github.com/asuardi/protoip/wiki/figures/fgm_crane.jpg" width="600px" />
+</div>
+
+To test the Explicit MPC algorithm with the HIL experimental setup using a Zedboard:
+
+**Xilinx Vivado design flow**
+
+1. Install protoip if it is not already installed
+2. Download the example design
+2. Open Xilinx Vivado (console mode or GUI) and move to the example design folder
+3. type `source make_vivado.tcl`
+
+**Matlab design flow**
+
+1. Install protoip if it is not already installed
+2. Download the example design
+2. Open Matlab and move to the example design folder
+3. run `make_matkab.m`
+
+Closed-loop discrete-time test using the Hardware in the loop experimental setup from an initial state to the state state.
+
+<div style="text-align:center" markdown="1">
+<img src="https://github.com/asuardi/protoip/wiki/figures/fgm_test_results.png" width="600px" />
 </div>
