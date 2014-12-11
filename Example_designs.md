@@ -14,6 +14,7 @@ This section lists the example applications built with the **protoip**. All the 
 ### PL - LQR controller
 
 
+
 Control of a b747 aircraft with a Linear-Quadratic Regulator running on an FPGA
 
 (6 states, 2 outputs, 3 inputs, Ts=1s)
