@@ -39,7 +39,7 @@ Select the design flow you feel familiar (a mixed design flow is also supported)
 
 1.  [Install](xilinx_flow) **protoip** application
 2.  open command prompt (or terminal window)
-2.  create and move to the [WORKING DIRECTORY] (i.e. C:\test)  
+2.  create and move to the WORKING DIRECTORY (i.e. C:\test)  
 3.  `vivado -mode tcl` 
 5.   `icl::protoip::make_template -type PL -project_name my_project0 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
 6.   edit `ip_design/src/foo_user.cpp` file according to your algorithm or skip this step to build the template project 
@@ -95,7 +95,7 @@ Select the design flow you feel familiar (a mixed design flow is also supported)
 	<div style="text-align:center" markdown="1">
 	<img src="https://github.com/asuardi/protoip/wiki/figures/vivado_tcl.jpg" width="600px" />
 	</div>
-2.  create and move to the [WORKING DIRECTORY] (i.e. C:/test)   
+2.  create and move to the WORKING DIRECTORY (i.e. C:/test)   
 5.   `icl::protoip::make_template -type PL -project_name my_project0 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
 6.   edit `ip_design/src/foo_user.cpp` file according to your algorithm or skip this step to build the template project 
 7.   create input test vectors with random data `icl::protoip::make_rand_stimuli -project_name my_project0` (NOTE: only running before `icl::protoip::ip_design_test`)
@@ -149,7 +149,7 @@ Select the design flow you feel familiar (a mixed design flow is also supported)
 
 1.  [Install](matlab_flow) **protoip** application
 2.  open Matlab
-2.  create and move to the [WORKING DIRECTORY] (i.e. C:\test)  
+2.  create and move to the WORKING DIRECTORY (i.e. C:\test)  
 5.   `make_template('type','PL','project_name','my_project0','input','x0:3:fix:10:10','input','x1:1:fix:9:9','output','y0:2:fix:5:5')` 
 6.   edit `ip_design/src/foo_user.cpp` file according to your algorithm or skip this step to build the template project 
 7.   `ip_design_test('project_name','my_project0','type_test','c','num_test',1)` (NOTE: not mandatory command) 
