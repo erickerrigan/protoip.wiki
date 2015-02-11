@@ -12,7 +12,7 @@
 3. Verify the algorithm behaviour through a C/RTL simulation
 4. Build the prototype and test the algorithm with an Hardware In the Loop (HIL) experimental setup
 
-**Protoip** comes a collection of [library functions](functions) which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](xilinx_flow)) or through a Matlab interface ([Matlab design flow](matlab_flow)).
+**Protoip** comes as a collection of [library functions](functions) which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](xilinx_flow)) or through a Matlab interface ([Matlab design flow](matlab_flow)).
 
 **Protoip** requires only:
 
@@ -23,14 +23,19 @@
 - [*Hardware*](hardware): a supported Xilinx Zynq™-based FPGA evaluation board to run the Hardware In the Loop (HIL) test
 
 
+----------
 
-### How to quickly build my first prototype (using PL template project):
 
-- [Xilinx Vivado design flow example design](#example_xilinx)
+### Build my first prototype (using PL template project)
+
+Select the design flow you feel familiar (a mixed design flow is also supported):
+
+- [Xilinx Vivado design flow example design (command line)](#example_xilinx_cml)
+- [Xilinx Vivado design flow example design (GUI)](#example_xilinx_gui)
 - [Matlab design flow example design](#example_matlab)
 
-<a name="example_xilinx"></a>
-##### Xilinx Vivado design flow example design
+<a name="example_xilinx_cml"></a>
+##### Xilinx Vivado design flow example design (command line)
 
 1.  [Install](xilinx_flow) **protoip** application
 2.  open command prompt (or terminal window)
@@ -38,7 +43,7 @@
 3.  `vivado -mode tcl` 
 5.   `icl::protoip::make_template -type PL -project_name my_project0 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
 6.   edit `ip_design/src/foo_user.cpp` file according to your algorithm or skip this step to build the template project 
-7.   create input test vectors with random data `tclapp::icl::protoip::make_rand_stimuli -project_name my_project0`
+7.   create input test vectors with random data `icl::protoip::make_rand_stimuli -project_name my_project0` (NOTE: only running before `icl::protoip::ip_design_test`)
 7.   `icl::protoip::ip_design_test -project_name my_project0 -type_test c` (NOTE: not mandatory command) 
 8.   `icl::protoip::ip_design_test -project_name my_project0 -type_test xsim` (NOTE: not mandatory command) 
 10.   `icl::protoip::ip_design_build -project_name my_project0` 
@@ -53,8 +58,11 @@
 	The following connections are required:
 	
 	* USB JTAG programming cable for programming the FPGA
-	* UART-USB cable for connecting to a serial terminal
 	* Ethernet cable
+
+	and an optinional
+
+	* UART-USB cable for connecting the FPGA with a serial terminal
 	
 	**NOTE:** please configure the the host's Ethernet card with a fixed IP
 	
@@ -63,9 +71,9 @@
 	</div>
 
 
-1. Open a serial terminal with the following settings: baud Rate to 115200, parity to None and data Bits to 8.
+1. Open a serial terminal with the following settings: baud Rate to 115200, parity to None and data Bits to 8. (NOTE: not mandatory command)
 14.   `icl::protoip::ip_prototype_load -project_name my_project0 -board_name zedboard -type_eth udp` 
-15.   The following messages will be shown on the serial terminal (UDP/IP server configuration is selected by default)
+15.   The following messages will be shown on the serial terminal if opened (UDP/IP server configuration is selected by default)
 
 	<br><br>
 	<div style="text-align:center" markdown="1">
@@ -78,6 +86,60 @@
 16.   `icl::protoip::ip_prototype_test -project_name my_project0 -board_name zedboard -num_test 10` 
 17.   Test results will be logged into [WORKING DIRECTORY]/ip\_prototype/test/results/my\_project0 folder.
 
+
+<a name="example_xilinx_gui"></a>
+##### Xilinx Vivado design flow example design (GUI)
+
+1.  [Install](xilinx_flow) **protoip** application
+2.  open Vivado GUI and using TCl console
+	<div style="text-align:center" markdown="1">
+	<img src="https://github.com/asuardi/protoip/wiki/figures/vivado_tcl.jpg" width="600px" />
+	</div>
+2.  create and move to the [WORKING DIRECTORY] (i.e. C:/test)   
+5.   `icl::protoip::make_template -type PL -project_name my_project0 -input x0:3:fix:10:6 -input x1:7:fix:10:6 -output y0:4:fix:10:6` 
+6.   edit `ip_design/src/foo_user.cpp` file according to your algorithm or skip this step to build the template project 
+7.   create input test vectors with random data `icl::protoip::make_rand_stimuli -project_name my_project0` (NOTE: only running before `icl::protoip::ip_design_test`)
+7.   `icl::protoip::ip_design_test -project_name my_project0 -type_test c` (NOTE: not mandatory command) 
+8.   `icl::protoip::ip_design_test -project_name my_project0 -type_test xsim` (NOTE: not mandatory command) 
+10.   `icl::protoip::ip_design_build -project_name my_project0` 
+12.   `icl::protoip::ip_prototype_build -project_name my_project0 -board_name zedboard`
+13.   Connect the Evaluation Board to the host system and power it on. Please refer to the Evaluation Board vendor's user guides for the setup procedure:
+
+	* [Zedboard](Zedboard)
+	* [Microzed](Microzed)
+	* [ZC702](ZC702)
+	* [ZC706](ZC706)
+
+	The following connections are required:
+	
+	* USB JTAG programming cable for programming the FPGA
+	* Ethernet cable
+
+	and an optinional
+
+	* UART-USB cable for connecting the FPGA with a serial terminal
+	
+	**NOTE:** please configure the the host's Ethernet card with a fixed IP
+	
+	<div style="text-align:center" markdown="1">
+	<img src="https://github.com/asuardi/protoip/wiki/figures/client_config.jpg" width="600px" />
+	</div>
+
+
+1. Open a serial terminal with the following settings: baud Rate to 115200, parity to None and data Bits to 8. (NOTE: not mandatory command)
+14.   `icl::protoip::ip_prototype_load -project_name my_project0 -board_name zedboard -type_eth udp` 
+15.   The following messages will be shown on the serial terminal if opened (UDP/IP server configuration is selected by default)
+
+	<br><br>
+	<div style="text-align:center" markdown="1">
+	<img src="https://github.com/asuardi/protoip/wiki/figures/console.jpg" width="600px" />
+	</div>
+	<br><br>
+
+
+
+16.   `icl::protoip::ip_prototype_test -project_name my_project0 -board_name zedboard -num_test 10` 
+17.   Test results will be logged into [WORKING DIRECTORY]/ip\_prototype/test/results/my\_project0 folder.
 
 
 <a name="example_matlab"></a>
@@ -104,8 +166,12 @@
 	The following connections are required:
 	
 	* USB JTAG programming cable for programming the FPGA
-	* UART-USB cable for connecting to a serial terminal
 	* Ethernet cable
+
+	and an optinional
+
+	* UART-USB cable for connecting the FPGA with a serial terminal
+	
 	
 	**NOTE:** please configure the the host's Ethernet card with a fixed IP
 	
@@ -114,9 +180,9 @@
 	</div>
 
 
-1. Open a serial terminal with the following settings: baud Rate to 115200, parity to None and data Bits to 8.
+1. Open a serial terminal with the following settings: baud Rate to 115200, parity to None and data Bits to 8. (NOTE: not mandatory command)
 14.   `ip_prototype_load('project_name','my_project0','board_name','zedboard','type_eth','udp')` 
-15.   The following messages will be shown on the serial terminal (UDP/IP server configuration is selected by default)
+15.   The following messages will be shown on the serial terminal if opened (UDP/IP server configuration is selected by default)
 
 	<br><br>
 	<div style="text-align:center" markdown="1">

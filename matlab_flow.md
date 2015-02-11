@@ -21,8 +21,13 @@
 			urlwrite('https://raw.githubusercontent.com/asuardi/protoip/master/protoip_matlab_interface/protoip_matlab_installer.m', 'protoip_matlab_installer.m');
 			protoip_matlab_installer
 
-	
-	
+- **Update protoip application:**
+	1. Open Matlab GUI
+	2. Move to the directory where protoip Matlab interface has been installed
+	4. Update **protoip** application
+
+			urlwrite('https://raw.githubusercontent.com/asuardi/protoip/master/protoip_matlab_interface/protoip_matlab_installer.m', 'protoip_matlab_installer.m');
+			protoip_matlab_installer
 
 NOTE: it is recommended to check periodically if there is available a new protoip **release**.
 

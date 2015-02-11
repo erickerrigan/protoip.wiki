@@ -30,14 +30,14 @@ To test the LQR algorithm with the HIL experimental setup using a Zedboard:
 **Xilinx Vivado design flow**
 
 1. Install protoip if it is not already installed
-2. Download the example design
+2. [Download the example design](https://github.com/asuardi/protoip/archive/master.zip)
 2. Open Xilinx Vivado (console mode or GUI) and move to the example design folder
 3. type `source make_vivado.tcl`
 
 **Matlab design flow**
 
 1. Install protoip if it is not already installed
-2. Download the example design
+2. [Download the example design](https://github.com/asuardi/protoip/archive/master.zip)
 2. Open Matlab and move to the example design folder
 3. run `make_matkab.m`
 
@@ -68,14 +68,14 @@ To test the LQR algorithm with the HIL experimental setup using a Zedboard:
 **Xilinx Vivado design flow**
 
 1. Install protoip if it is not already installed
-2. Download the example design
+2. [Download the example design](https://github.com/asuardi/protoip/archive/master.zip)
 2. Open Xilinx Vivado (console mode or GUI) and move to the example design folder
 3. type `source make_vivado.tcl`
 
 **Matlab design flow**
 
 1. Install protoip if it is not already installed
-2. Download the example design
+2. [Download the example design](https://github.com/asuardi/protoip/archive/master.zip)
 2. Open Matlab and move to the example design folder
 3. run `make_matkab.m`
 
@@ -106,14 +106,14 @@ To test the Explicit MPC algorithm with the HIL experimental setup using a Zedbo
 **Xilinx Vivado design flow**
 
 1. Install protoip if it is not already installed
-2. Download the example design
+2. [Download the example design](https://github.com/asuardi/protoip/archive/master.zip)
 2. Open Xilinx Vivado (console mode or GUI) and move to the example design folder
 3. type `source make_vivado.tcl`
 
 **Matlab design flow**
 
 1. Install protoip if it is not already installed
-2. Download the example design
+2. [Download the example design](https://github.com/asuardi/protoip/archive/master.zip)
 2. Open Matlab and move to the example design folder
 3. run `make_matkab.m`
 
