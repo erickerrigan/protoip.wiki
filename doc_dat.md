@@ -5,7 +5,7 @@
 <a name="ip_design"></a>
 ##ip_design
 
-| row index in ip_design.dat  | Matlab variable name (only for Matlab design flow) | Description           | 
+| row index in ip_design.dat  | Matlab variable name (available only for Matlab design flow) | Description           | 
 |-------------|-------------|-------------|
 |1| Vivado_HLS_IP_target_clock_ns | Vivado HLS IP target clock period (ns)| 
 |2| Vivado_HLS_IP_estimated_clock_ns | Vivado HLS IP estimated clock period (ns)|
@@ -30,7 +30,7 @@
 <a name="ip_prototype"></a>
 ##ip_prototype
 
-| row index in ip_design.dat  | Matlab variable name (only for Matlab design flow) | Description           | 
+| row index in ip_design.dat  | Matlab variable name (available only for Matlab design flow) | Description           | 
 |-------------|-------------|-------------|
 |1| Vivado_FPGA_target_clock_ns | Post Place & Route Vivado FPGA target clock period (ns)| 
 |2| Vivado_FPGA_achieved_clock_ns | Post Place & Route Vivado FPGA achieved clock period (ns). If it is a negative number, the timing constraint is not met and it indicates the slack.|
