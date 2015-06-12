@@ -9,6 +9,10 @@
 - [February, 11 2015]: Release protoip 1.2:
 	- add detailed documentation (FPGA, IP and user function level) about resources and power estimation available now for all the design phases (HLS, synthesis and place&route)
 	- enable Xilinx Vivado and Matlab mixed design flow
+- [May, 24 2015]: Release protoip 1.3:
+	- add support to Vivado 2015.1
+- [June, 12 2015]: Release protoip 1.4:
+	- Bugs fixed (tcp/ip communication on server side, load xsdk workspace for debug, download bitstream)
 
 
    
