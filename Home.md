@@ -1,5 +1,4 @@
 # Protoip Wiki
-    123
 
 <div style="text-align:center" markdown="1">
 <img src="https://github.com/asuardi/protoip/wiki/figures/logo.jpg" width="600px" />
