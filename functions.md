@@ -80,6 +80,24 @@ The project template has the following directory structure:
 	|   |	|	└── project_name.board_name
 	|   |	├── results
 	|   |	|	└── project_name.board_name
+	├── soc_prototype
+	|   ├── src
+	|   |	├── echo.c
+	|   |	├── FPGAserver.h
+	|   |	└── main.c
+	|   |	└── foo_function_wrapped.c
+	|   |	└── foo_function_wrapped.h
+	|   |	└── soc_user.c
+	|   |	└── soc_user.h
+	|   |	└── FPGAclientAPI.h
+	|   |	└── FPGAclientMATLAB.m
+	|   |	└── FPGAserver.h
+	|   |	└── test_HIL.m
+	|   ├── test
+	|   |	├── prj
+	|   |	|	└── project_name.board_name
+	|   |	├── results
+	|   |	|	└── project_name.board_name
 
 
 where
