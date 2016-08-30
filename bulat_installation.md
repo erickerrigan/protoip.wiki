@@ -1,9 +1,6 @@
 # Installation
 
 ----------
-## Before you start:
-
-
 
 - **Install [*Xilinx software*](software)**
 - **Verify** that following **environmental** variables have been setup for your system. Please modify the paths according to your system installation directories.
