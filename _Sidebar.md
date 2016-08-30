@@ -1,15 +1,16 @@
 * [Home](Home)
 <br><br>
-* [Quick take videos](Quick_take_videos)
+* [Prerequisites](Prerequisites)
+* [Installation](Installation)
+* [Configuring interfaces](Configuring_interfaces)
+* [Design templates](Design_templates)
+<br><br>
+* [PL template design flow](PL_template_design_flow)
+* [SOC template design flow](SOC_template_design_flow)
+* [HIL structure](HIL_structure)
+* [Quick take videos](videos)
+<br><br>
 * [FAQ](FAQ)
 * [News](News)
-<br><br>
-* [**protoip** library functions](functions)
-<br><br>
-Design flow based on:
-* [Xilinx Vivado](xilinx_flow)
-* [Matlab](matlab_flow)
-<br><br>
-* [Design templates](Design_templates)
 * [Example designs](Example_designs)
 
