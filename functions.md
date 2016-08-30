@@ -17,6 +17,9 @@ functions which can be used directly from within the FPGA vendor design tool ([X
 - [ip\_prototype\_load](#ip_prototype_load)
 - [ip\_prototype\_load\_debug](#ip_prototype_load_debug)
 - [ip\_prototype\_test](#ip_prototype_test)
+- [soc\_prototype\_load](#soc_prototype_load)
+- [soc\_prototype\_load\_debug](#soc_prototype_load_debug)
+- [soc\_prototype\_test](#isoc_prototype_test)
 
 
 
@@ -146,6 +149,8 @@ where
 	-project_name <arg>
 	-input <arg>
 	-output <arg>
+    [-soc_input <arg>]
+    [-soc_output <arg>]
 	[-usage|-u]
 
 where `<arg>` of:
@@ -157,6 +162,10 @@ where `<arg>` of:
 - `input` is the input vector name,size and type separated by ':' symbol. Type can be: float or fix:xx:yy, where 'xx' is the integer length and 'yy' the fraction length. Input command can be repeated for every input vector. **NOTE:** all inputs and outputs must be of the same type: float or fix. *(It's a mandatory field !)*
 
 - `output` is the input vector name,size and type separated by ':' symbol. Type can be: float or fix:xx:yy, where 'xx' is the integer length and 'yy' the fraction length. Input command can be repeated for every output vector. **NOTE:** all inputs and outputs must be of the same type: float or fix. *(It's a mandatory field !)*
+
+-  `soc_input` is SoC input vector name and size separated by ':' symbol. Repeat the command for every SoC input vector
+
+-  `soc_output` is Soc output vector name and size separated by : symbol. Repeat the command for every output
 
 - `usage|-u` or `help|h` : the help message
 
@@ -187,6 +196,25 @@ and 1 output vector:
 - y0[4] floating point
   
 `icl::protoip::make_template -type PL -project_name my_project0 -input x0:1:float -input x1:2:float -output y0:4:float`
+
+*Example 3:*
+
+SoC prototype:
+2 inputs vectors on FPGA level: 
+- x0[1] floating point
+- x1[2] floating point
+
+1 output vector on FPGA level: 
+- y0[4] floating point
+
+1 input on SoC level
+- soc_x0[1] floating point
+
+1 output on SoC level
+- soc_y0[2] floating point
+
+`icl::protoip::make_template -type SOC -project_name my_project0 -input x0:1:float -input x1:2:float -output y0:4:float -soc_input soc_x0:1 -soc_output soc_y0:2`
+
 
 **Matlab design flow**
 
@@ -237,6 +265,23 @@ and 1 output vector:
   
 `make_template('type','PL','project_name','my_project0','input','x0:1:float','input','x1:2:float','output','y0:4:float)`
 
+*Example 3:*
+
+SoC prototype:
+2 inputs vectors on FPGA level: 
+- x0[1] floating point
+- x1[2] floating point
+
+1 output vector on FPGA level: 
+- y0[4] floating point
+
+1 input on SoC level
+- soc_x0[1] floating point
+
+1 output on SoC level
+- soc_y0[2] floating point
+
+`make_template('type','SOC','project_name','my_project0','input','x0:1:float','input','x1:2:float','output','y0:4:float,'soc_input','soc_x0:1','soc_output','soc_y0:2')`
 
 <a name="ip_design_delete"></a>
 ----------
@@ -1026,6 +1071,226 @@ where `value` of:
 *Example:*
 
  `ip_prototype_test('project_name','my_project0','board_name','zedboard','num_test',1)`
+
+<a name="soc_prototype_load"></a>
+----------
+### soc\_prototype\_load
+
+*Description:*
+
+Build user's code (from soc_user.c and soc_user.h files) and the FPGA Ethernet server application using SDK according to the project configuration parameters *[WORKING DIRECTORY]/doc/project_name/ip_configuration_parameters.txt* and program the FPGA.
+
+An evaluation board connected to an host computer through an Ethernet and USB JTAG cable is required.
+
+This command must be run after 'ip\_prototype\_build' command only.
+
+**Xilinx Vivado design flow**
+
+*Arguments:*
+
+	-project_name <arg>
+	-board_name <arg>
+	-type_eth <arg>
+    [soc_input  <value>]
+    [soc_output  <value>]
+	[-mem_base_address <arg>]
+	[-usage|-u]
+	
+where `<arg>` of:
+
+- `project\_name` is the name given to the project *(It's a mandatory field !)*
+
+- `board_name` is the number of test(s) to be run *(It's a mandatory field !)* **NOTE:** Prototype is available only on the supported Evaluation boards which mount the following FPGAs:
+	- zedboard : FPGA name should be xc7z020clg484-1
+	- microzedboard : FPGA name should be xc7z020clg400-1
+	- zc702 : FPGA name should be xc7z020clg484-1
+	- zc706 : FPGA name should be xc7z045ffg900-2
+
+- `type_eth` is the Ethernet connection protocol ('udp' for UDP-IP a connection or 'tcp' for TCP-IP a connection) *(It's a mandatory field !)*
+
+- `soc_input` is the SoC input vector name and size separated by : symbol. Repeat the command for every SoC input vector
+
+- `soc_output` is the SoC output vector name and size separated by : symbol. Repeat the command for every output vector
+
+- `mem_base_address` is the DDR3 memory base address where input and output vectors are stored
+
+- `usage|-u` or `help|h` : the help message
+
+  
+
+*Example:*
+
+ `icl::protoip::soc_prototype_load -project_name my_project0  -board_name zedboard -type_eth udp`
+`icl::protoip::soc_prototype_load -project_name my_project0  -board_name zedboard -type_eth udp -mem_base_address 33554432`
+`icl::protoip::soc_prototype_load -project_name my_project0  -board_name zedboard -type_eth udp -soc_input x_hat:8 -soc_output u_opt:28`
+
+**Matlab design flow**
+
+*Arguments:*
+
+	'project_name','value'
+	'board_name','value'
+	'type_eth','value'
+    ['soc_input', 'value']
+    ['soc_output', 'value']
+	['mem_base_address',value]
+	
+where `value` of:
+
+- `project_name` is the name given to the project *(It's a mandatory field !)*
+
+- `board_name` is the number of test(s) to be run *(It's a mandatory field !)* **NOTE:** Prototype is available only on the supported Evaluation boards which mount the following FPGAs:
+	- zedboard : FPGA name should be xc7z020clg484-1
+	- microzedboard : FPGA name should be xc7z020clg400-1
+	- zc702 : FPGA name should be xc7z020clg484-1
+	- zc706 : FPGA name should be xc7z045ffg900-2
+
+- `type_eth` is the Ethernet connection protocol ('udp' for UDP-IP a connection or 'tcp' for TCP-IP a connection) *(It's a mandatory field !)*
+
+- `soc_input` is the SoC input vector name and size separated by : symbol. Repeat the command for every SoC input vector
+
+- `soc_output` is the SoC output vector name and size separated by : symbol. Repeat the command for every output vector
+
+- `mem_base_address` is the DDR3 memory base address where input and output vectors are stored
+
+
+
+*Example:*
+
+`soc_prototype_load('project_name','my_project0','board_name','zedboard','type_eth','udp')`
+`soc_prototype_load('project_name','my_project0','board_name','zedboard','type_eth','udp','mem_base_address',33554432)` `soc_prototype_load('project_name','my_project0','board_name','zedboard','type_eth','udp','soc_input','x_hat:8','soc_output','u_opt:28')`
+
+
+<a name="soc_prototype_load_debug"></a>
+----------
+### soc\_prototype\_load\_debug
+
+*Description:*
  
+  Open SDK to debug user's code (from soc_user.c and soc_user.h files) and the the FPGA Ethernet server running on the FPGA ARM processor.
+  
+  This command must be run after 'soc\_prototype\_load' command only.
+
+**Xilinx Vivado design flow**
+
+*Arguments:*
+
+	-project_name <arg>
+	-board_name <arg>
+	[-usage|-u]
+	
+
+where `<arg>` of:
+
+- `project\_name` is the name given to the project *(It's a mandatory field !)*
+
+- `board_name` is the number of test(s) to be run *(It's a mandatory field !)* **NOTE:** Prototype is available only on the supported Evaluation boards which mount the following FPGAs:
+	- zedboard : FPGA name should be xc7z020clg484-1
+	- microzedboard : FPGA name should be xc7z020clg400-1
+	- zc702 : FPGA name should be xc7z020clg484-1
+	- zc706 : FPGA name should be xc7z045ffg900-2
+
+- `usage|-u` or `help|h` : the help message
+
+  
+
+*Example:*
+
+ `icl::protoip::soc_prototype_load_debug -project_name my_project0 -board_name zedboard`
+
+**Matlab design flow**
+
+*Arguments:*
+
+	'project_name','value'
+	'board_name','value'
+
+	
+
+where `value` of:
+
+- `project_name` is the name given to the project *(It's a mandatory field !)*
+
+- `board_name` is the number of test(s) to be run *(It's a mandatory field !)* **NOTE:** Prototype is available only on the supported Evaluation boards which mount the following FPGAs:
+	- zedboard : FPGA name should be xc7z020clg484-1
+	- microzedboard : FPGA name should be xc7z020clg400-1
+	- zc702 : FPGA name should be xc7z020clg484-1
+	- zc706 : FPGA name should be xc7z045ffg900-2
+
+  
+
+*Example:*
+
+ `soc_prototype_load_debug('project_name','my_project0','board_name','zedboard')`
+
+
+
+<a name="soc_prototype_test"></a>
+----------
+### soc\_prototype\_test
+
+*Description:*
  
+  Runs a HIL test of the SOC prototype named 'project\_name'
+  according to the project configuration parameters
+ *[WORKING DIRECTORY]/doc/project\_name/ip\_configuration\_parameters.txt*.
+   
+ An evaluation board connected to an host computer through an Ethernet cable is required.
  
+ This command must be run after 'soc\_prototype\_load' command only.
+
+**Xilinx Vivado design flow**
+
+*Arguments:*
+
+	-project_name <arg>
+	-board_name <arg>
+	-num_test <arg>
+	[-usage|-u]
+	
+
+where `<arg>` of:
+
+- `project_name` is the name given to the project *(It's a mandatory field !)*
+
+- `board_name` is the number of test(s) to be run *(It's a mandatory field !)* **NOTE:** Prototype is available only on the supported Evaluation boards which mount the following FPGAs:
+	- zedboard : FPGA name should be xc7z020clg484-1
+	- microzedboard : FPGA name should be xc7z020clg400-1
+	- zc702 : FPGA name should be xc7z020clg484-1
+	- zc706 : FPGA name should be xc7z045ffg900-2
+
+- `num_test` is the number of test(s) to be run *(It's a mandatory field !)*
+
+- `usage|-u` or `help|h` : the help message
+
+
+*Example:*
+
+ `icl::protoip::soc_prototype_test -project_name my_project0 -board_name zedboard -num_test 1`
+
+**Matlab design flow**
+
+*Arguments:*
+
+	'project_name','value'
+	'board_name','value'
+	'num_test',value
+
+	
+
+where `value` of:
+
+- `project_name` is the name given to the project *(It's a mandatory field !)*
+
+- `board_name` is the number of test(s) to be run *(It's a mandatory field !)* **NOTE:** Prototype is available only on the supported Evaluation boards which mount the following FPGAs:
+	- zedboard : FPGA name should be xc7z020clg484-1
+	- microzedboard : FPGA name should be xc7z020clg400-1
+	- zc702 : FPGA name should be xc7z020clg484-1
+	- zc706 : FPGA name should be xc7z045ffg900-2
+
+- `num_test` is the number of test(s) to be run *(It's a mandatory field !)*
+
+
+*Example:*
+
+ `soc_prototype_test('project_name','my_project0','board_name','zedboard','num_test',1)`

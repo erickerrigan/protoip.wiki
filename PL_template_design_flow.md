@@ -9,7 +9,7 @@
 7.   `ip_design_test('project_name','my_project0','type_test','xsim','num_test',1)` (NOTE: not mandatory command) 
 8. `ip_design_build('project_name','my_project0')` 
 9. `ip_prototype_build('project_name','my_project0','board_name','zedboard')`
-10. [Configure interfaces.](bulat_configuring_interfaces.md)
+10. [Configure interfaces.](bulat_configuring_interfaces)
 11. `ip_prototype_load('project_name','my_project0','board_name','zedboard','type_eth','udp')`
 12. The following messages will be shown on the serial terminal if opened (UDP/IP server configuration is selected by default)
 	<br><br>
@@ -33,7 +33,7 @@
 8.   `icl::protoip::ip_design_test -project_name my_project0 -type_test xsim` (NOTE: not mandatory command) 
 10.   `icl::protoip::ip_design_build -project_name my_project0` 
 12.   `icl::protoip::ip_prototype_build -project_name my_project0 -board_name zedboard`
-13.   [Configure interfaces.](bulat_configuring_interfaces.md)
+13.   [Configure interfaces.](bulat_configuring_interfaces)
 14.   `icl::protoip::ip_prototype_load -project_name my_project0 -board_name zedboard -type_eth udp` 
 15.   The following messages will be shown on the serial terminal if opened (UDP/IP server configuration is selected by default)
 	<br><br>
