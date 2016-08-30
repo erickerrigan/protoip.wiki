@@ -60,7 +60,7 @@
 
 In order to use **Protoip** via Matlab interface dedicated toolobox should be installed:
 
-- **Install protoip application:**
+- **Install protoip Matlab toolbox:**
 	1. Open Matlab GUI
 	2. Create a directory where protoip Matlab interface will be installed to
 	4. Install **protoip** application
@@ -68,7 +68,7 @@ In order to use **Protoip** via Matlab interface dedicated toolobox should be in
 			urlwrite('https://raw.githubusercontent.com/asuardi/protoip/master/protoip_matlab_interface/protoip_matlab_installer.m', 'protoip_matlab_installer.m');
 			protoip_matlab_installer
 
-- **Update protoip application:**
+- **Update protoip Matlab toolbox:**
 	1. Open Matlab GUI
 	2. Move to the directory where protoip Matlab interface has been installed
 	4. Update **protoip** application
