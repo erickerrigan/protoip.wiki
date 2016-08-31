@@ -19,7 +19,7 @@ functions which can be used directly from within the FPGA vendor design tool ([X
 - [ip\_prototype\_test](#ip_prototype_test)
 - [soc\_prototype\_load](#soc_prototype_load)
 - [soc\_prototype\_load\_debug](#soc_prototype_load_debug)
-- [soc\_prototype\_test](#isoc_prototype_test)
+- [soc\_prototype\_test](#soc_prototype_test)
 
 
 
