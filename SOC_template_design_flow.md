@@ -1,6 +1,6 @@
 ##### Matlab design flow example design
 
-1.  [Install](matlab_flow) **protoip** application
+1.  [Install](installation) **protoip** application
 2.  Open Matlab
 3.  Create and move to the WORKING DIRECTORY (i.e. C:\test)  
 4. `make_template('type','SOC','project_name','my_project0','input','x0:3:fix:10:10','input','x1:1:fix:9:9','output','y0:2:fix:5:5','soc_input','a:8','soc_output','b:28')` 
@@ -26,7 +26,7 @@
 
 ##### Xilinx Vivado design flow example design (command line)
 
-1.  [Install](xilinx_flow) **protoip** application
+1.  [Install](installation) **protoip** application
 2.  open command prompt (or terminal window)
 2.  create and move to the WORKING DIRECTORY (i.e. C:\test)
 3.  `vivado -mode tcl`
