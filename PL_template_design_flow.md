@@ -1,3 +1,5 @@
+The difference between PL and SoC templates is explained [here](Design_templates)
+
 ##### Matlab design flow example design
 
 1. [Install](installation) **protoip** application

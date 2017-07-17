@@ -1,8 +1,6 @@
 
 #Protoip functions
 
-functions which can be used directly from within the FPGA vendor design tool ([Xilinx Vivado design flow](xilinx_flow)) or through a Matlab interface ([Matlab design flow](matlab_flow)):
-
  
 - [make\_template](#make_template)
 - [ip\_design\_delete](#ip_design_delete)
